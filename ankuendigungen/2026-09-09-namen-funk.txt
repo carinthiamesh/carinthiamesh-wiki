@@ -1,0 +1,6 @@
+Vier Repeater in Kaernten haben keinen Namen nach Schema und fallen damit aus jeder Liste. Abhilfe: set name AT-<Bezirk>-<Ort>
+Auch knapp daneben zaehlt nicht: At-Sp-... klein geschrieben, oder Leerzeichen statt Bindestrich wie in AT-VL OE8WOK.
+Zwei Repeater melden keine Position, einer sendet 0,0 und liegt damit im Golf von Guinea. Position bitte in der App setzen.
+Nach dem Neuflashen ist der Schluessel neu, die Karte sieht einen neuen Knoten. Der alte bleibt 7 Tage stehen, das ist normal.
+Namen werden bei 23 Zeichen abgeschnitten. Kuerzer waehlen, sonst fehlt hinten ein Stueck und keiner erkennt den Ort.
+Wer betroffen ist, steht namentlich im Wiki: wiki.carinthiamesh.com/repeater

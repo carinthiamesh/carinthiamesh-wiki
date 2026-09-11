@@ -1,0 +1,10 @@
+# Der Exporter rechnet alle fuenf Minuten neu. Oefter zu scrapen bringt
+# nichts -- es kaeme derselbe Wert noch einmal.
+global:
+  scrape_interval: 300s
+  evaluation_interval: 300s
+
+scrape_configs:
+  - job_name: meshverkehr
+    static_configs:
+      - targets: ['verkehr-exporter:9464']

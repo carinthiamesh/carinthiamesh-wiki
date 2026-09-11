@@ -1,0 +1,47 @@
+NACHTRAG ZUM LIENZ-PLAN: EINE VARIANTE GEPRÜFT UND WIEDER VERWORFEN
+
+Ich habe nach dem ersten Plan alle erschlossenen Standorte im weiteren Umkreis durchgerechnet, 72 Liftstationen, Almhütten und Gipfel mit Zugang. Dabei sah es zwischendurch so aus, als ginge es über das Nassfeld mit einem Standort statt zweien. Das hat sich nicht bestätigt. Weil ich es fast so geschrieben hätte, hier der ganze Vorgang.
+
+DAS NASSFELD SIEHT BEIDES — ABER NUR VOM FELSGIPFEL
+
+Der Kamm am Nassfeld sieht rechnerisch den Dobratsch (34,9 km) und das Zettersfeld (45,9 km). Das wäre ein Standort statt zweien gewesen. Nur gilt das ausschließlich für das Trogkofel beziehungsweise Creta di Aip auf 2279 m, und dort steht nichts und kommt auch nichts hin.
+
+Also habe ich alle 26 Bauwerke am Nassfeld über 1650 m einzeln gerechnet: Liftstationen, Bergrestaurants, Hütten, Türme, Aussichtspunkte. Kein einziges sieht beides.
+
+  Glocke, 2206 m        Dobratsch frei  | Zettersfeld  minus 45 m
+  Turm, 2085 m          Dobratsch frei  | Zettersfeld minus 173 m
+  Rudnik-Sattel, 1945 m Dobratsch frei  | Zettersfeld minus 301 m
+  Gucklöcher, 1899 m    Dobratsch frei  | Zettersfeld minus 117 m
+  Aussichtspunkt 1827 m Dobratsch zu    | Zettersfeld frei
+
+Immer dasselbe: Die Sicht nach Norden blockiert der eigene Kamm, ein bis vier Kilometer vom Standort entfernt. Wer hoch genug steht, um darüberzuschauen, steht auf dem Fels.
+
+Nassfeld ist damit erledigt. Es bleibt bei den zwei Wegen aus dem ersten Plan.
+
+WAS STATTDESSEN GILT
+
+Der Golzentipp ist der beste Standort im Korridor, und zwar deutlicher als gedacht. Er ist der einzige, der beide Türen ins Lienzer Becken sieht:
+
+  Dobratsch  -> Golzentipp        82,8 km   frei, Fresnelzone 236 %
+  Golzentipp -> Zettersfeld       20,2 km   frei, 251 %
+  Golzentipp -> Hochsteinhütte    12,2 km   frei, 116 %
+  Zettersfeld -> Lienz             4,3 km   frei, 83 %
+
+Der Weg über den Jukbichl bleibt gültig, hat aber mit 65 % Fresnelzone auf der Strecke zum Zettersfeld ein schwaches Glied. Mit 10 m Mast wären es 177 %.
+
+UND EIN BEFUND, DER WICHTIGER IST ALS DIE GANZE LIENZ-FRAGE
+
+Aus dem Gailtal kommt genau ein Knoten hinaus: der Dobratsch. Ich habe alle Gailtaler Repeater gegen alle vier westlichen Ziele gerechnet — Nötsch, 9611RP, Pöckau, Oberthörl, KFHQ, Waidegg, Kreuzberg, Göriacher Alm. Keiner erreicht etwas.
+
+Die Göriacher Alm auf 1615 m ist mit 39 Metern am nächsten dran, und selbst mit 20 Meter Mast bleiben 29 Meter. Die Engstelle liegt am eigenen Hang.
+
+Das heißt: Weg A und Weg B beginnen beide am Dobratsch, der Kreuzberg hängt am Dobratsch, und jeder geprüfte Kandidat Richtung Osttirol hängt am Dobratsch. Fällt der aus, ist nicht nur Lienz weg, sondern der halbe Westen. Ein zweiter Ausgang aus dem Gailtal wäre wertvoller als jeder weitere Repeater im Tal. Gefunden haben wir bisher keinen.
+
+ZWEI FEHLER IN MEINER RECHNUNG, DIE IHR KENNEN SOLLTET
+
+Erstens die Abtastdichte. Dieselbe Strecke ergab mit 60 Stützpunkten "frei, 224 m Reserve" und mit 1379 Punkten "blockiert". Grob abgetastet springt die Rechnung über Gelände neben dem Standort hinweg.
+
+Zweitens die Fresnelzahl selbst. Ich habe den Anteil der Fresnelzone an der Stelle mit der kleinsten Reserve in Metern ausgegeben. Das sind zwei verschiedene Fragen: Die Zone ist in der Streckenmitte breit und an den Enden fast null, zehn Meter Reserve sind also neben dem Mast sehr viel und in der Mitte sehr wenig. Deshalb standen im ersten Plan zu gute Zahlen — Dobratsch zum Kreuzberg mit 649 % statt richtig 185 %. Die Aussage frei oder blockiert war davon nicht betroffen, die Rangfolge der Wege auch nicht. Alle Zahlen oben sind neu gerechnet.
+
+Alles mit Koordinaten und den verworfenen Varianten:
+https://wiki.carinthiamesh.com/repeater#der-weg-nach-lienz

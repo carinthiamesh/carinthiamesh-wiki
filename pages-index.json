@@ -1,0 +1,413 @@
+[
+  {
+    "id": 30,
+    "path": "apps",
+    "title": "Apps fürs Handy",
+    "description": "Vier Apps steuern ein MeshCore-Gerät: die offizielle MeshCore-App, MeshCore Open, MeshOS und MeshCore One. Vergleich nach Plattform, Lizenz und Werkzeugen — und welche man nehmen sollte.",
+    "tags": [
+      "einstieg",
+      "companions",
+      "apps",
+      "android",
+      "ios"
+    ],
+    "file": "pages/apps.md"
+  },
+  {
+    "id": 9,
+    "path": "best-practises",
+    "title": "Best Practises",
+    "description": "Sendezeit, Namensgebung, Adverts, Vertraulichkeit – Rücksicht im geteilten Band.",
+    "tags": [
+      "netz",
+      "betrieb",
+      "best-practises"
+    ],
+    "file": "pages/best-practises.md"
+  },
+  {
+    "id": 2,
+    "path": "companions",
+    "title": "Companions",
+    "description": "Das Handgerät: App koppeln, Kanäle, Direktnachrichten, Adverts, Fehlersuche.",
+    "tags": [
+      "meshcore",
+      "rollen",
+      "companion"
+    ],
+    "file": "pages/companions.md"
+  },
+  {
+    "id": 29,
+    "path": "diy",
+    "title": "DIY",
+    "description": "Selbstgebautes und Gedrucktes, das im CarinthiaMesh tatsächlich draußen hängt",
+    "tags": [
+      "hardware",
+      "bauen",
+      "diy"
+    ],
+    "file": "pages/diy.md"
+  },
+  {
+    "id": 21,
+    "path": "empfang",
+    "title": "Kein Empfang? Der Reihe nach",
+    "description": "Diagnose-Leiter bei fehlendem Empfang: Funkparameter, Adverts, Line of Sight, Praxisprobe – und warum eine Heatmap fast immer zu optimistisch ist",
+    "tags": [
+      "netz",
+      "abdeckung",
+      "fehlersuche"
+    ],
+    "file": "pages/empfang.md"
+  },
+  {
+    "id": 11,
+    "path": "faq",
+    "title": "FAQ",
+    "description": "Die häufigsten Fragen von Neulingen, kurz beantwortet.",
+    "tags": [
+      "einstieg",
+      "faq"
+    ],
+    "file": "pages/faq.md"
+  },
+  {
+    "id": 33,
+    "path": "flashen",
+    "title": "Firmware flashen",
+    "description": "Companion-Firmware im Browser über flasher.meshcore.io aufspielen: Schritt für Schritt, DFU- und Download-Modus je nach Chip, und warum Erase device die Identität löscht.",
+    "tags": [
+      "einstieg",
+      "geraete",
+      "firmware",
+      "flashen"
+    ],
+    "file": "pages/flashen.md"
+  },
+  {
+    "id": 6,
+    "path": "geraete",
+    "title": "Geräte",
+    "description": "Hardware für MeshCore: Einstieg, Repeater, Standalone – mit Preisen und Fallstricken.",
+    "tags": [
+      "hardware",
+      "geraete",
+      "repeater"
+    ],
+    "file": "pages/geraete.md"
+  },
+  {
+    "id": 22,
+    "path": "geraeteliste",
+    "title": "Geräteliste 2026",
+    "description": "Alle MeshCore-Geräte mit Preisen aus EU-Shops, getrennt nach Fertigkauf und Selbstbau, inklusive bekannter Probleme und was davon bei uns läuft",
+    "tags": [
+      "hardware",
+      "geraete",
+      "preise"
+    ],
+    "file": "pages/geraeteliste.md"
+  },
+  {
+    "id": 12,
+    "path": "glossar",
+    "title": "Glossar",
+    "description": "LoRa, SF, Advert, Hop, Duty Cycle und der Rest – je ein Satz.",
+    "tags": [
+      "einstieg",
+      "glossar"
+    ],
+    "file": "pages/glossar.md"
+  },
+  {
+    "id": 1,
+    "path": "home",
+    "title": "Startseite",
+    "description": "CarinthiaMesh Wiki – MeshCore in Kärnten. Einstieg, Funkeinstellungen, Geräte, Repeater.",
+    "tags": [
+      "meshcore",
+      "carinthiamesh",
+      "start"
+    ],
+    "file": "pages/home.md"
+  },
+  {
+    "id": 16,
+    "path": "kanaele",
+    "title": "Kanäle",
+    "description": "Public, Hashtag und private Kanäle – wer mitlesen kann und wofür man was nimmt.",
+    "tags": [
+      "meshcore",
+      "netz",
+      "kanaele"
+    ],
+    "file": "pages/kanaele.md"
+  },
+  {
+    "id": 28,
+    "path": "kontakte",
+    "title": "Kontaktliste",
+    "description": "350 Plätze im Gerät: was automatisch hineinwandert, was raus darf und wie man aufräumt",
+    "tags": [
+      "betrieb",
+      "companion",
+      "app"
+    ],
+    "file": "pages/kontakte.md"
+  },
+  {
+    "id": 31,
+    "path": "mc1migrator",
+    "title": "mc1migrator",
+    "description": "Werkzeug aus dem CarinthiaMesh: rechnet den Nachrichtenverlauf der offiziellen MeshCore-App in das Sicherungsformat von MeshCore One um. Läuft im Browser, nichts verlässt das Gerät.",
+    "tags": [
+      "companions",
+      "apps",
+      "ios",
+      "werkzeuge",
+      "umzug"
+    ],
+    "file": "pages/mc1migrator.md"
+  },
+  {
+    "id": 25,
+    "path": "meshbot",
+    "title": "MeshBot",
+    "description": "Befehlsbot auf dem Kanal #at-ktn-bot: Wetter, Warnungen, SOTA und Relais per Funk abfragen — mit den Airtime-Bremsen, die dahinterstecken",
+    "tags": [
+      "betrieb",
+      "kanaele",
+      "bot"
+    ],
+    "file": "pages/meshbot.md"
+  },
+  {
+    "id": 19,
+    "path": "meshinfra",
+    "title": "meshinfra",
+    "description": "Aus der IT ins MeshCore-Netz senden: MQTT, Sendefenster, Monitoring, AI-Agent – am selben Node wie der Observer.",
+    "tags": [
+      "netz",
+      "betrieb",
+      "mqtt",
+      "meshinfra",
+      "automatisierung"
+    ],
+    "file": "pages/meshinfra.md"
+  },
+  {
+    "id": 24,
+    "path": "messen",
+    "title": "Verbindungen messen",
+    "description": "Trace, Ping und neighbors: was jedes Werkzeug misst, warum ein Trace immer beim Companion startet und wie man mit tempradio und advert.zerohop gefahrlos testet",
+    "tags": [
+      "cli",
+      "fehlersuche",
+      "messen"
+    ],
+    "file": "pages/messen.md"
+  },
+  {
+    "id": 14,
+    "path": "mitmachen",
+    "title": "Mitmachen",
+    "description": "Mitfunken, Repeater beitragen, am Wiki mitschreiben – und was gerade fehlt.",
+    "tags": [
+      "mitmachen",
+      "community"
+    ],
+    "file": "pages/mitmachen.md"
+  },
+  {
+    "id": 20,
+    "path": "mobil",
+    "title": "Mobil und portabel",
+    "description": "Unterwegs funken: warum gespeicherte Pfade nach einem Standortwechsel bremsen, und wie man Abdeckung mit SNR statt mit Ping misst.",
+    "tags": [
+      "netz",
+      "betrieb",
+      "mobil",
+      "abdeckung"
+    ],
+    "file": "pages/mobil.md"
+  },
+  {
+    "id": 5,
+    "path": "netz/einstellungen",
+    "title": "Funkeinstellungen",
+    "description": "EU/UK Narrow: 869,618 MHz, 62,5 kHz, SF8, CR8 – plus rechtlicher Rahmen und Kanäle.",
+    "tags": [
+      "meshcore",
+      "netz",
+      "funkparameter",
+      "recht"
+    ],
+    "file": "pages/netz__einstellungen.md"
+  },
+  {
+    "id": 13,
+    "path": "netz/karte",
+    "title": "Node-Karte",
+    "description": "map.carinthiamesh.com: Nodes, Kanäle, Hops – und wie man selbst draufkommt.",
+    "tags": [
+      "netz",
+      "karte"
+    ],
+    "file": "pages/netz__karte.md"
+  },
+  {
+    "id": 26,
+    "path": "netzwache",
+    "title": "Netzwache",
+    "description": "Ausfall-Wächter, Wochenbericht und Telegram-Spiegel des Kanals #kf: was der Dienst meldet, warum ein ruhiges Netz nicht wie ein kaputtes aussieht und was er nicht kann",
+    "tags": [
+      "netz",
+      "betrieb",
+      "monitoring",
+      "telegram"
+    ],
+    "file": "pages/netzwache.md"
+  },
+  {
+    "id": 18,
+    "path": "observer",
+    "title": "Observer einrichten",
+    "description": "Schritt für Schritt: Heltec V3 flashen, WLAN einrichten, Docker-Bridge aufsetzen, Pakete an den Analyzer melden.",
+    "tags": [
+      "netz",
+      "betrieb",
+      "observer",
+      "anleitung",
+      "mqtt"
+    ],
+    "file": "pages/observer.md"
+  },
+  {
+    "id": 10,
+    "path": "recht",
+    "title": "Rechtliches",
+    "description": "Lizenzfrei auf 869 MHz: Band, 500 mW e.r.p., 10 % Sendezeitanteil, häufige Irrtümer.",
+    "tags": [
+      "einstieg",
+      "netz",
+      "recht"
+    ],
+    "file": "pages/recht.md"
+  },
+  {
+    "id": 3,
+    "path": "repeater",
+    "title": "Repeater",
+    "description": "Standort-Checkliste, Hardware, Solarbetrieb – und die Liste aller 35 Repeater in Kärnten.",
+    "tags": [
+      "repeater",
+      "infrastruktur",
+      "standort",
+      "liste"
+    ],
+    "file": "pages/repeater.md"
+  },
+  {
+    "id": 32,
+    "path": "repeater-auswertung",
+    "title": "Das Netz in Zahlen",
+    "description": "Was sich an den Wegen der Pakete ablesen lässt und was nicht: warum die Paketzahl der Karte vor allem Observer-Nähe misst, welche Größen stattdessen taugen, und warum es hier keine Rangliste und keine Abschaltliste gibt.",
+    "tags": [
+      "netz",
+      "repeater",
+      "betrieb",
+      "auswertung"
+    ],
+    "file": "pages/repeater-auswertung.md"
+  },
+  {
+    "id": 17,
+    "path": "repeater-setup",
+    "title": "Repeater Setup Guide",
+    "description": "Repeater einrichten: Namensgebung, Funkparameter, Firmware, Owner Info, Regionen – mit allen CLI-Befehlen.",
+    "tags": [
+      "repeater",
+      "betrieb",
+      "infrastruktur",
+      "konfiguration",
+      "cli"
+    ],
+    "file": "pages/repeater-setup.md"
+  },
+  {
+    "id": 15,
+    "path": "repeater/konfiguration",
+    "title": "Repeater konfigurieren",
+    "description": "Checkliste mit allen CLI-Befehlen: Passwort, Name, Funkparameter, Path Hash, Adverts, Owner Info.",
+    "tags": [
+      "repeater",
+      "betrieb",
+      "konfiguration",
+      "cli"
+    ],
+    "file": "pages/repeater__konfiguration.md"
+  },
+  {
+    "id": 7,
+    "path": "rollen",
+    "title": "Rollen",
+    "description": "Companion, Repeater, Room Server, Standalone – welche Rolle passt wozu.",
+    "tags": [
+      "einstieg",
+      "meshcore",
+      "rollen"
+    ],
+    "file": "pages/rollen.md"
+  },
+  {
+    "id": 8,
+    "path": "room-server",
+    "title": "Room Server",
+    "description": "Gruppenchat mit Speicher: Nachrichten nachträglich abholen.",
+    "tags": [
+      "meshcore",
+      "rollen",
+      "room-server"
+    ],
+    "file": "pages/room-server.md"
+  },
+  {
+    "id": 4,
+    "path": "schnellstart",
+    "title": "Schnellstart",
+    "description": "In 30 Minuten im MeshCore-Netz: Gerät, Firmware, Funkeinstellungen, App, erste Nachricht.",
+    "tags": [
+      "einstieg",
+      "schnellstart",
+      "meshcore"
+    ],
+    "file": "pages/schnellstart.md"
+  },
+  {
+    "id": 23,
+    "path": "sensoren",
+    "title": "Sensoren am Repeater",
+    "description": "Temperatur, Feuchte und Strommessung am bestehenden Repeater: unterstützte Chips, Anschluss über Grove am SenseCAP P1, Preise für Fertigmodule und Selbstbau, dazu Videoanleitungen",
+    "tags": [
+      "hardware",
+      "repeater",
+      "sensoren"
+    ],
+    "file": "pages/sensoren.md"
+  },
+  {
+    "id": 27,
+    "path": "wardriving",
+    "title": "Wardriving",
+    "description": "Herumfahren und messen, wie weit das Netz wirklich reicht: warum das mehr sagt als jede Rechnung, die zwei Apps im Vergleich, was die Farben der Abdeckungskarte bedeuten — und was Kaernten dafuer noch fehlt.",
+    "tags": [
+      "netz",
+      "betrieb",
+      "abdeckung",
+      "messen",
+      "wardriving"
+    ],
+    "file": "pages/wardriving.md"
+  }
+]

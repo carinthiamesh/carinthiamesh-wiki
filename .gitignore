@@ -1,0 +1,5 @@
+wikijs.env
+tools/__pycache__/
+tools/dem-cache.json
+__pycache__/
+*.pyc

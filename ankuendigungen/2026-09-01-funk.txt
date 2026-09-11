@@ -1,0 +1,2 @@
+Spiegel laeuft jetzt ueber die Netzkarte: mehr Empfaenger, mehr wird gesehen, dafuer 20 s langsamer.
+Technik und Ausfaelle ab jetzt in Discord, Telegram bleibt fuer Fragen: discord.gg/QJYyTqj9SY

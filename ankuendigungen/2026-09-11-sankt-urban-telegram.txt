@@ -1,0 +1,36 @@
+SANKT URBAN: ER WIRD GEHÖRT, ER TRÄGT NUR NICHTS
+
+Kurz zur Frage von vorhin, Stefan: AT-FE-Sankt Urban Rpt ist sehr wohl in der Karte. Seit 7. September, zuletzt gehört heute früh um 05:07. Nur hat er in 24 Stunden null Weiterleitungen, bei zwei Adverts. Das ist ein anderes Problem als "keiner hört mich" — und es liegt am Gelände, nicht am Gerät.
+
+Ich habe den Standort 46.752082 / 14.172701 gegen sechzehn Ziele durchgerechnet. Der Platz liegt auf 815 m und ist nach Südosten verstellt: Alle sechs Klagenfurter Repeater scheitern an demselben Rücken, gut zwei Kilometer südöstlich auf 826 bis 859 m. Wölfnitz fehlen 110 m, Emmersdorf 102, Annabichl 63. Der Rücken liegt 34 m über einer Antenne auf 10 m Mast — dagegen hilft kein Mast, dafür bräuchte es 45 Meter.
+
+DIE GUTE NACHRICHT: EINE STRECKE GEHT, UND SIE BRAUCHT KEIN NEUES GERÄT
+
+  AT-KL-Matzen-JAK-R01   30,0 km
+
+    3 m Mast   frei, aber nur 34 % Fresnelzone
+   15 m Mast   frei, 75 %
+   20 m Mast   frei, 92 %
+
+Matzen steht schon im Netz. Und die 34 % bei niedriger Antenne erklären genau, warum bisher nichts durchkommt: rechnerisch eine Verbindung, praktisch keine verlässliche. Unter 60 % würde ich mich nicht darauf verlassen.
+
+Die Engstelle ist wieder derselbe Rücken bei km 2,4 — deshalb wirkt dort jeder Meter Höhe. Also: Antenne so hoch wie möglich, Richtung Matzen. Das ist der billigste Versuch, weil er nichts kostet außer Mast.
+
+WAS NICHT GEHT
+
+Gerlitzen ist zu, trotz 1460 m: minus 116 m selbst mit 20 m Masten an beiden Enden. Die Blockade sitzt zwei Kilometer vor dem Gipfel — der Vorberg ist in der Sichtlinie höher als der Gipfel selbst, der Gerlitzen liegt hinter seiner eigenen Schulter.
+
+Maria Saaler Berg fehlen nur 8 m, aber die Engstelle liegt am anderen Ende. Dort müsste die Antenne höher, nicht in Sankt Urban. Gurnitz und Dobratsch kommen auch mit 30 m Mast nur auf Streifschuss.
+
+ZU DEN IDEEN AUS DEM GESPRÄCH
+
+  Ulrichsberg   46.70197 / 14.29641   11,0 km   146 % — solide, reagiert kaum auf Masthöhe
+  Taubenbühel   46.66085 / 14.05463   13,6 km    60 % — grenzwertig
+
+Beide funktionieren, beide müssten erst gebaut werden. Der Ulrichsberg ist der deutlich bessere von beiden.
+
+Reihenfolge aus meiner Sicht: erst den Mast in Sankt Urban ausreizen und auf Matzen zielen. Erst wenn das nicht trägt, lohnt das Gespräch über den Ulrichsberg.
+
+Und nebenbei: Damit ist Feldkirchen kein weißer Bezirk mehr. Der letzte in Kärnten.
+
+Alle Zahlen: https://wiki.carinthiamesh.com/repeater#sankt-urban-hängt-an-einem-riegel

@@ -1,0 +1,19 @@
+Nachtrag, zwei Tage später: Ich habe seither 400 weitere Standorte durchgerechnet. Drei Dinge aus dem Plan oben stimmen so nicht mehr.
+
+1. "Über das Drautal führt kein Weg" war falsch. Das galt für Irschen, Emberger Alm und Leppner Alm — alle zwischen 1700 und 2100 m. Ab etwa 2600 m schaut man über den Riegel hinweg, und dort gibt es zwei Varianten:
+
+Hochstadel über Oberdrauburg, 2640 m: Dobratsch 64,5 km frei, und von dort Lienz DIREKT auf 10,3 km. Das wäre ein Standort statt zwei, ohne Zettersfeld. Haken: kein Lift, keine Straße, kein Strom im Umkreis von 3,5 km. Zustieg zu Fuß, Solar, im Winter keine Wartung.
+
+Scheuchenkopf in der Reisseckgruppe, 2697 m: sieht den Martennock auf 30,2 km und hängt damit am Drautal-Netz statt am Dobratsch. Nach Lienz sieht er nicht, er braucht das Zettersfeld. Berghaus 2,9 km entfernt.
+
+2. Das Nassfeld habe ich geprüft und wieder verworfen. Der Kamm sieht rechnerisch Dobratsch und Zettersfeld, aber nur vom Trogkofelfels auf 2279 m. Alle 26 Bauwerke dort über 1650 m einzeln gerechnet — Liftstationen, Bergrestaurants, Hütten, Türme: kein einziges sieht beides. Nach Norden blockiert immer der eigene Kamm.
+
+3. Die Fresnelzahlen oben sind zu gut. Ich hatte den Wert an der Stelle mit der kleinsten Reserve in Metern ausgegeben, statt den kleinsten Wert über die ganze Strecke. Richtig ist: Dobratsch zum Kreuzberg 185 statt 649 Prozent, Dobratsch zum Golzentipp 236 statt 426, Golzentipp zum Zettersfeld 251 statt 441, Jukbichl zum Zettersfeld 65 statt 69, Zettersfeld nach Lienz 83 statt 87. Frei bleibt frei, die Reihenfolge der Wege ändert sich nicht — Weg B bleibt der belastbarere.
+
+Und der Befund, der wichtiger ist als die ganze Lienz-Frage: Aus dem Gailtal kommt genau ein Knoten hinaus, der Dobratsch. Alle acht Gailtaler Repeater gegen alle vier westlichen Ziele gerechnet, keiner erreicht etwas. Die Göriacher Alm fehlt 39 m und bleibt auch mit 20 m Mast blockiert. Weg A, Weg B, der Kreuzberg und der Hochstadel hängen alle am selben Gerät.
+
+Der Scheuchenkopf ist der einzige gefundene Standort, der diesen Flaschenhals umgeht. Sein Anschluss hängt allerdings an einem einzigen Knoten im Drautal — wer das ernsthaft verfolgt, stellt den Zubringer besser aufs Goldeck.
+
+Am Plan selbst ändert das nichts — Zettersfeld bleibt der erste Schritt, und der Kontakt zu den Lienzer Bergbahnen bleibt das, was gebraucht wird.
+
+Alles mit Koordinaten: https://wiki.carinthiamesh.com/repeater#der-weg-nach-lienz

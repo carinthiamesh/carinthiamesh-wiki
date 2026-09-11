@@ -1,0 +1,452 @@
+{
+ "uid": "meshverkehr",
+ "title": "Meshverkehr — Herkunft, Reichweite, Last",
+ "tags": [
+  "carinthiamesh"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 39,
+ "version": 1,
+ "refresh": "5m",
+ "time": {
+  "from": "now-7d",
+  "to": "now"
+ },
+ "panels": [
+  {
+   "title": "Was die Gegenden das Netz kosten",
+   "type": "row",
+   "collapsed": false,
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 0
+   },
+   "panels": []
+  },
+  {
+   "title": "Netzlast je Herkunft — Sendezeit mal Hops",
+   "type": "barchart",
+   "gridPos": {
+    "h": 9,
+    "w": 14,
+    "x": 0,
+    "y": 1
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "PROM"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "PROM"
+     },
+     "expr": "topk(12, meshverkehr_netzlast_sekunden)",
+     "legendFormat": "{{bezirk}}",
+     "refId": "A",
+     "instant": true,
+     "range": false
+    }
+   ],
+   "description": "Ein Paket kostet nicht einmal Sendezeit, sondern einmal je Repeater, der es traegt. Das ist die ehrlichste Zahl dafuer, wer das Band belastet.",
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "custom": {}
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "horizontal",
+    "xTickLabelRotation": 0,
+    "showValue": "always"
+   }
+  },
+  {
+   "title": "Reichweite: wie weit ein Paket getragen wird",
+   "type": "table",
+   "gridPos": {
+    "h": 9,
+    "w": 10,
+    "x": 14,
+    "y": 1
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "PROM"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "PROM"
+     },
+     "expr": "meshverkehr_reichweite_km",
+     "legendFormat": "{{bezirk}} {{quantil}}",
+     "refId": "A",
+     "instant": true,
+     "range": false
+    }
+   ],
+   "description": "Median, 90 %, 99 % und Maximum je Herkunftsbezirk. Ein hoher Median heisst: dort wird fast alles weit getragen.",
+   "fieldConfig": {
+    "defaults": {
+     "unit": "lengthkm",
+     "custom": {}
+    },
+    "overrides": []
+   }
+  },
+  {
+   "title": "Menge und Art",
+   "type": "row",
+   "collapsed": false,
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 10
+   },
+   "panels": []
+  },
+  {
+   "title": "Pakete je Herkunft",
+   "type": "barchart",
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 0,
+    "y": 11
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "PROM"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "PROM"
+     },
+     "expr": "topk(12, sum by (bezirk) (meshverkehr_pakete))",
+     "legendFormat": "{{bezirk}}",
+     "refId": "A",
+     "instant": true,
+     "range": false
+    }
+   ],
+   "description": "Menge allein sagt wenig — daneben die Netzlast halten.",
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {}
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "horizontal",
+    "showValue": "always"
+   }
+  },
+  {
+   "title": "Typ-Mix je Herkunft",
+   "type": "barchart",
+   "gridPos": {
+    "h": 8,
+    "w": 10,
+    "x": 8,
+    "y": 11
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "PROM"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "PROM"
+     },
+     "expr": "sum by (bezirk, typ) (meshverkehr_pakete)",
+     "legendFormat": "{{bezirk}} {{typ}}",
+     "refId": "A",
+     "instant": true,
+     "range": false
+    }
+   ],
+   "description": "Kanalverkehr flutet per Definition, Direktnachrichten laufen gezielt. Wer viel CHAN und GRP_TXT erzeugt, belastet das ganze Netz.",
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {}
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "horizontal",
+    "stacking": "normal",
+    "showValue": "never"
+   }
+  },
+  {
+   "title": "Bezirke je Paket",
+   "type": "bargauge",
+   "gridPos": {
+    "h": 8,
+    "w": 6,
+    "x": 18,
+    "y": 11
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "PROM"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "PROM"
+     },
+     "expr": "topk(10, meshverkehr_bezirke_je_paket)",
+     "legendFormat": "{{bezirk}}",
+     "refId": "A",
+     "instant": true,
+     "range": false
+    }
+   ],
+   "description": "Ueber wie viele Bezirke ein Paket im Mittel laeuft.",
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {}
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "horizontal",
+    "displayMode": "gradient"
+   }
+  },
+  {
+   "title": "Verlauf",
+   "type": "row",
+   "collapsed": false,
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 19
+   },
+   "panels": []
+  },
+  {
+   "title": "Netzlast im Zeitverlauf",
+   "type": "timeseries",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 20
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "PROM"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "PROM"
+     },
+     "expr": "topk(8, meshverkehr_netzlast_sekunden)",
+     "legendFormat": "{{bezirk}}",
+     "refId": "A",
+     "instant": false,
+     "range": true
+    }
+   ],
+   "description": "Waechst die Last einer Gegend ueber Tage und Wochen? Prometheus haelt den Verlauf, die Karten-API nur sieben Tage.",
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "custom": {}
+    },
+    "overrides": []
+   }
+  },
+  {
+   "title": "Pakete ueber 100 km",
+   "type": "timeseries",
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 12,
+    "y": 20
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "PROM"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "PROM"
+     },
+     "expr": "topk(8, meshverkehr_weit_getragen)",
+     "legendFormat": "{{bezirk}}",
+     "refId": "A",
+     "instant": false,
+     "range": true
+    }
+   ],
+   "description": "Der Langschwanz: was quer durchs Land geflutet wird.",
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {}
+    },
+    "overrides": []
+   }
+  },
+  {
+   "title": "Einordnung",
+   "type": "row",
+   "collapsed": false,
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 28
+   },
+   "panels": []
+  },
+  {
+   "title": "Beobachtungen je Observer",
+   "type": "piechart",
+   "gridPos": {
+    "h": 7,
+    "w": 8,
+    "x": 0,
+    "y": 29
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "PROM"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "PROM"
+     },
+     "expr": "meshverkehr_beobachtungen",
+     "legendFormat": "{{observer}}",
+     "refId": "A",
+     "instant": true,
+     "range": false
+    }
+   ],
+   "description": "Gezaehlt wird nur, was unsere Observer hoeren. Gegenden ohne Observer in Reichweite erscheinen zu klein.",
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {}
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "right"
+    }
+   }
+  },
+  {
+   "title": "Sendezeit je Typ",
+   "type": "barchart",
+   "gridPos": {
+    "h": 7,
+    "w": 10,
+    "x": 8,
+    "y": 29
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "PROM"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "PROM"
+     },
+     "expr": "sum by (typ) (meshverkehr_sendezeit_sekunden)",
+     "legendFormat": "{{typ}}",
+     "refId": "A",
+     "instant": true,
+     "range": false
+    }
+   ],
+   "description": "Geschaetzt nach der Semtech-Formel mit SF8, 62,5 kHz, CR8. Wer CR5 faehrt, braucht rund 40 % weniger.",
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "custom": {}
+    },
+    "overrides": []
+   },
+   "options": {
+    "orientation": "horizontal",
+    "showValue": "always"
+   }
+  },
+  {
+   "title": "Pakete gesamt im Fenster",
+   "type": "stat",
+   "gridPos": {
+    "h": 7,
+    "w": 6,
+    "x": 18,
+    "y": 29
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "PROM"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "prometheus",
+      "uid": "PROM"
+     },
+     "expr": "meshverkehr_pakete_gesamt",
+     "legendFormat": "Pakete",
+     "refId": "A",
+     "instant": true,
+     "range": false
+    }
+   ],
+   "description": "Fenstergroesse steht in meshverkehr_fenster_stunden, voreingestellt 24 h.",
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "custom": {}
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    },
+    "textMode": "auto"
+   }
+  }
+ ],
+ "description": "Herkunft ist der erste Repeater im Pfad, nicht der Absender — der ist bei allem ausser Adverts verschluesselt. Wo der erste Hop nicht aufloesbar ist, zaehlt das Paket als 'unbekannt'."
+}

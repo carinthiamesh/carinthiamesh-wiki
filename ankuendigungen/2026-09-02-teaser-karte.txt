@@ -1,0 +1,3 @@
+Neu im Wiki: wie ein Knoten überhaupt auf die Karte kommt — und warum du dafür keinen Observer in Reichweite brauchst. Dazu, was man sicherstellen sollte und was zu tun ist, wenn man fehlt:
+
+https://wiki.carinthiamesh.com/netz/karte#wie-ein-knoten-auf-die-karte-kommt

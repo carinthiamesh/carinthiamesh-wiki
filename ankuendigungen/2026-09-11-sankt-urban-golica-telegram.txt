@@ -1,0 +1,26 @@
+NACHTRAG SANKT URBAN: GOLICA IST DIE BESTE STRECKE
+
+Stefan, dein erster Gedanke war der richtige. Ich hatte in meiner Rechnung vorhin nur Kärntner Knoten drin — Golica war gar nicht dabei. Jetzt nachgeholt, und die Strecke ist die mit Abstand beste, die der Standort hat:
+
+  Sankt Urban -> SI-Golica   30,4 km
+
+    3 m Mast    frei, 216 % Fresnelzone
+   20 m Mast    frei, 303 %
+
+Zum Vergleich Matzen, das ich vorhin empfohlen hatte: bei 3 m nur 34 %, erst ab 15 m brauchbar. Golica ist also schon ohne Mastbau solide, Matzen erst mit.
+
+Zu deiner Sorge mit dem Wetter: Die Zahl sagt das Gegenteil. Der schwächste Punkt der ganzen Strecke hat 216 Prozent der Fresnelzone frei, das ist reichlich. Die kleinste Reserve in Metern liegt mit 12 m am Golica-Gipfel selbst, aber dort ist die Fresnelzone nur mehr 3,7 m breit — mitten auf der Strecke sind es 40 m Reserve bei 18,6 m Zone. Das ist keine Strecke, die bei feuchter Luft umfällt.
+
+Golica trägt ohnehin schon über 1100 Weiterleitungen in 24 Stunden und ist einer der tragenden Knoten in der Region. Ein gemessener Pfad von Klagenfurt nach Spittal läuft über ihn.
+
+ALSO IN DIESER REIHENFOLGE
+
+1. Antenne auf Golica ausrichten. Kostet kein Gerät und geht sofort.
+2. Matzen als zweites Ziel, dort hilft jeder Meter Mast.
+3. Ulrichsberg nur, wenn beides nicht trägt.
+
+Ulrichsberg steht inzwischen als geplanter Standort im Wiki, weil er mehr kann als nur Sankt Urban anzuschließen: Von 1010 m sieht er auch Gerlitzen auf 30,7 km, Knappenberg auf 33,3 km und Matzen auf 21,4 km, dazu mit 10 m Mast den halben Klagenfurter Westen. Das ist ein eigener Standort wert, unabhängig von Sankt Urban.
+
+Und was ich vorhin geschrieben habe, stimmt so nicht mehr: Es gibt nicht eine brauchbare Strecke, sondern zwei. Die bessere ist die, die du von Anfang an im Kopf hattest.
+
+https://wiki.carinthiamesh.com/repeater#sankt-urban-hängt-an-einem-riegel

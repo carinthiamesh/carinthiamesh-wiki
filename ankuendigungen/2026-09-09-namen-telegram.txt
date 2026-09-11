@@ -1,0 +1,43 @@
+Wir haben die Karte einmal komplett nach Namens- und Positionsproblemen durchgesehen, Stand 9. September. Nichts davon ist dramatisch, aber jedes einzelne kostet Sichtbarkeit: Wer nicht ins Schema passt, fällt aus der Repeaterliste, aus dem Netz-in-Zahlen, aus !netz und aus der Netzwache heraus. Nicht weil ihn jemand aussortiert, sondern weil jede Auswertung nach AT-<Bezirk>- filtert.
+
+KEIN NAMENSSCHEMA, OBWOHL IN KÄRNTEN
+
+Vier Repeater tragen gar keinen AT-Namen:
+
+- OLC Nmbrsttn AT-0, zwischen Seeboden und Spittal — trägt viel Verkehr
+- TooltimeRepeater, grob im Raum Sappl
+- 🤖 Wintermute 📡, im Gailtal bei Pöckau
+- At-Sp-Vi-Proberepeater, 390 m neben Sachsenburg
+
+Beim letzten fehlt nur die Großschreibung: At-Sp- statt AT-SP-. Der Filter greift auf Großbuchstaben, damit zählt er wie gar kein Schema.
+
+Zwei Companions haben ein Leerzeichen statt des Bindestrichs nach dem Bezirk: AT-VL OE8IEA Gabriel und AT-VL OE8WOK Wolfgang. Auch das fällt durch. Denselben Fall hatten wir Anfang September beim Lambichler Observer, der AT'KL- statt AT-KL- hieß — seit der Korrektur am 4. September steht er wieder in allen Auswertungen.
+
+Richtig ist: AT-<Bezirkskürzel>-<Ort>, also zum Beispiel AT-SP-Sachsenburg. Kürzel sind die Kfz-Kennzeichen: K, KL, VI, VL, FE, HE, SV, SP, VK, WO. Gesetzt wird es mit "set name ...".
+
+NAMEN WERDEN ABGESCHNITTEN
+
+Bei 23 Zeichen ist Schluss, ohne Warnung. Im Netz stehen 40 Knoten genau an dieser Grenze, und man sieht es ihnen an: AT-MD-2340-Vierjochkoge, AT-ST-Sankt Peter im Su, AT-OW-Markt Allhau Towe. Bei uns trifft es AT-K-Waldy-SolarRepeate — da fehlt hinten das r. Wer einen langen Ortsnamen hat, kürzt besser selbst, dann steht wenigstens das Richtige da.
+
+Genauer gesagt gilt die 23 für Knoten, die eine Position senden. Der einzige Knoten im ganzen Netz mit 24 Zeichen sendet keine — es sieht also danach aus, dass sich Name und Koordinaten den Platz im Advert teilen. Beweisen lässt sich das aus den Daten nicht, es ist nur das, was man sieht.
+
+POSITIONEN
+
+Zwei Repeater melden gar keine Position: AT-KL-Pischeldorf, der seit dem 29. August läuft und deshalb acht Tage lang in unserer Liste gefehlt hat, und AT-SP-Relay, der heute dazugekommen ist. Ohne Koordinaten steht ein Knoten auf keiner Karte, und niemand kann sagen, welche Gegend er abdeckt.
+
+AT-K-Waldy-SolarRepeate sendet 0,0 und liegt damit im Golf von Guinea. Netzweit machen das 22 Knoten. Genau das hatte AT-KL-Lambichl im August, bis die Koordinaten gesetzt wurden.
+
+TooltimeRepeater sendet seine Position auf zwei Nachkommastellen gerundet. Das kann auf der Karte gut einen Kilometer danebenliegen.
+
+AT-SV-Knappenberg📡 ist der umgekehrte Fall: Er trägt seit dem 7. September Verkehr und hat noch nie ein Advert gesendet. Die Karte kennt ihn nur daraus, dass er in den Pfaden anderer Pakete vorkommt — Position und Rolle sind dort beobachtet, nicht von ihm selbst gemeldet.
+
+Und AT-WO-Observer, der Observer mit den meisten Paketen überhaupt, taucht als Knoten überhaupt nicht auf der Karte auf: Er hört mit, sendet aber selbst keine Adverts. Kein Fehler, nur gut zu wissen, bevor jemand ihn sucht.
+
+NEU GEFLASHT IST NEU IN DER KARTE
+
+Beim Flashen bekommt ein Gerät ein neues Schlüsselpaar, und für die Karte ist das ein neuer Knoten. Der alte Eintrag bleibt noch sieben Tage stehen. Allein in den letzten vier Tagen ist das dreimal passiert: 🤖 Wintermute 📡 im Gailtal, AT-SP-Relay in Spittal, AT-MU-Zirbitz-01 in der Steiermark.
+
+Bei Companions sammelt sich das an: AT-VL-9611HQ steht mit drei Schlüsseln in der Karte, AT-SP-OE8DLE ebenfalls mit dreien. Wer solche Doppelgänger in seiner Kontaktliste hat, löscht die alten — die Liste fasst 350 Einträge, und man funkt sonst irgendwann eine Leiche an.
+
+Alles Namentliche steht auch im Wiki, dort mit Position und Datum:
+https://wiki.carinthiamesh.com/repeater

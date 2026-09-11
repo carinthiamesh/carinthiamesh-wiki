@@ -1,0 +1,11 @@
+Zwei Neuigkeiten, und die zweite erklärt, warum die erste hier zum letzten Mal steht.
+
+Erstens: Der Discord-Spiegel hört jetzt mehr. Bisher hing er an einem einzigen Empfänger in Nötsch — was der nicht mitbekam, tauchte nirgends auf. Seit heute holt er die Pakete von der Netzkarte, in die mehrere Empfänger einzahlen. Dazu meldet die Netzwache ab sofort auch dorthin: Ausfälle, Rückkehr und den Wochenbericht am Montag früh. Der Preis sind rund 20 Sekunden Verzögerung, vorher war es sofort.
+
+Zweitens: Technische Ankündigungen laufen ab jetzt über Discord und nicht mehr hier. Umbauten, Ausfälle, neue Dienste, Details zur Infrastruktur. In zwei Kanälen dasselbe zu erzählen führt dazu, dass es in beiden lückenhaft wird — und wer die Technik verfolgen will, ist dort ohnehin näher dran: In unserem Server läuft der Funkverkehr live mit, #at-ktn, #at-ktn-bot, #kf und #oeradio, jeder als eigener Kanal, dazu einer für Ausfälle und neue Knoten.
+
+Diese Gruppe bleibt, wofür sie da ist: Fragen, Einstieg, Absprachen, Hilfe beim ersten Gerät. Wer nichts mit Discord am Hut hat, verpasst hier nichts Wichtiges — und kann jederzeit fragen.
+
+→ https://discord.com/invite/QJYyTqj9SY
+
+Nachlesen, was dort wie gespiegelt wird: https://wiki.carinthiamesh.com/kanaele#mitlesen-in-discord

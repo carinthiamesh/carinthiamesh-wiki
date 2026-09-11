@@ -1,0 +1,53 @@
+PLAN: LIENZ ANS NETZ
+
+Kurzfassung: Es fehlen zwei Standorte. Einer davon ist am Zettersfeld, und ohne den nützt der andere nichts.
+
+WARUM JETZT
+
+Seit heute steht mit AT-HE-KREUZBERG ein Repeater auf 1011 m im Lesachtal, 20 km westlich von Waidegg. Er trägt vom ersten Tag an Verkehr und ist damit der westlichste Knoten Kärntens. Gleichzeitig sind in Lienz zwei Handgeräte aufgetaucht, AT-LZ Ladi2 am 4. September und AT-LZ-OPJ heute. Es gibt dort also Leute, die funken wollen — nur kommt nichts bei ihnen an.
+
+Der Grund ist einfach: Kein einziger Kärntner Repeater sieht das Lienzer Becken. Der beste Versuch ist Dobratsch auf den Hochstein, und der verfehlt um 30 Meter. Alles andere um mehrere hundert.
+
+DER PLAN
+
+Gerechnet mit dem 25-m-Geländemodell, Erdkrümmung k=4/3, 3 m Antennenhöhe, 200 Stützpunkte je Strecke. Es gibt zwei Wege, beide brauchen zwei neue Standorte:
+
+Weg A, über den Jukbichl:
+  Dobratsch -> AT-HE-KREUZBERG   53,3 km   frei, Fresnelzone 185 %   läuft bereits
+  KREUZBERG -> Jukbichl           6,3 km   frei, 228 %               neu
+  Jukbichl  -> Zettersfeld       23,8 km   frei, 65 %                neu
+  Zettersfeld -> Lienz            4,3 km   frei, 83 %
+
+Weg B, über den Golzentipp:
+  Dobratsch -> Golzentipp        82,8 km   frei, 236 %               neu
+  Golzentipp -> Zettersfeld      20,2 km   frei, 251 %               neu
+  Zettersfeld -> Lienz            4,3 km   frei, 83 %
+
+Beide Wege enden am Zettersfeld. Das ist die einzige Tür ins Becken, die wir gefunden haben — deshalb steht sie zuerst an.
+
+DAS WICHTIGSTE DETAIL
+
+Zettersfeld heißt Mittelstation auf 1814 m, nicht Bergstation auf 2206 m. Von oben verdeckt die eigene Kuppe die Stadt, da fehlt ein Meter. 400 Höhenmeter tiefer ist die Strecke frei. Das ist nichts, was man vermutet — es kommt aus dem Geländeprofil, und es entscheidet darüber, ob der Standort funktioniert.
+
+Der Jukbichl selbst sieht Lienz nicht, dorthin fehlen 488 m. Er ist der Zubringer zum Zettersfeld, keine Endstation. Und über das Drautal führt kein Weg: Irschen, Emberger Alm und Leppner Alm sehen weder Lienz noch das Zettersfeld.
+
+WAS WIR BRAUCHEN
+
+1. Zettersfeld Mittelstation, 46.86308 / 12.79075, 1814 m. Liftanlage, also Strom und Zufahrt vorhanden. Gebraucht wird jemand, der den Kontakt zu den Lienzer Bergbahnen herstellt. Wer in Osttirol jemanden kennt: bitte melden. Das ist der Punkt, an dem alles hängt.
+
+2. Jukbichl, 46.70910 / 13.00830, 1846 m, oberhalb Dellach im Drautal. Über Forstwege erreichbar, keine Seilbahn. Offen sind Strom und ob man im Winter hinaufkommt. Wer die Gegend kennt: Wie sieht es dort oben aus?
+
+Alternativ statt Jukbichl der Golzentipp, 2275 m über Obertilliach, mit Lift erschlossen. Längerer Sprung, dafür die robustere Anbindung. Wenn beide gebaut werden, hängt Lienz an zwei unabhängigen Zubringern — das wäre die schönste Lösung, aber eines nach dem anderen.
+
+WAS ALS NÄCHSTES PASSIERT
+
+Zuerst reden, dann bauen. Konkret:
+
+- Kontakt zum Zettersfeld herstellen, Standort und Stromfrage klären
+- Jukbichl anschauen, im Idealfall mit einem Handgerät hinauffahren und messen
+- Erst wenn beides steht, Hardware besorgen
+
+Wichtig zur Einordnung: Alle Zahlen oben sind gerechnet, nicht gemessen. Das Geländemodell kennt keinen Wald, kein Haus und keinen Liftmast. Bei den kurzen Strecken liegt die engste Stelle direkt am eigenen Standort, das heißt der genaue Antennenplatz entscheidet über frei oder blockiert. Jukbichl zum Zettersfeld springt von 69 auf 177 Prozent Fresnelzone, wenn der Mast 10 statt 3 Meter hoch ist. Eine Messfahrt ersetzt keine Rechnung, aber eine Rechnung ersetzt auch keine Messfahrt.
+
+Alle Strecken, Koordinaten und die Gegenrechnungen zu den verworfenen Varianten stehen im Wiki:
+https://wiki.carinthiamesh.com/repeater#der-weg-nach-lienz
