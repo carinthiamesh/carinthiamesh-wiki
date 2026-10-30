@@ -1,5 +1,8 @@
 # Wardriving
 
+> **Für die Abdeckung in Kärnten gibt es einen einfacheren Weg: [CoreDrive RX](/coredrive).** Die App hört mit, wo du welchen Repeater empfängst, und die Karte des Netzes sammelt alles ein, ohne Observer in der Nähe und ohne Fremddienst. Diese Seite beschreibt die andere Richtung: senden und prüfen, ob man dich hört.
+{.is-success}
+
 > **Fahren und dabei messen, wie weit das Netz wirklich reicht.** Du nimmst dein Funkgerät ins Auto, das Handy sendet alle paar hundert Meter ein kurzes Signal, und am Ende steht auf einer Karte, wo Empfang war und wo nicht.
 {.is-info}
 
@@ -183,7 +186,7 @@ Angebunden ist derzeit **`AT-VL-Nötsch-ObsBot`**. Empfohlen sind zwei bis drei 
 
 ## Einen Standort für einen neuen Repeater finden
 
-Dafür ist die zweite App gedacht, und der Grund liegt darin, dass sie **etwas anderes misst**.
+Dafür ist die zweite App gedacht, und der Grund liegt darin, dass sie **etwas anderes misst**. [CoreDrive RX](/coredrive#einen-standort-für-einen-neuen-repeater-finden) tut dasselbe und trägt das Ergebnis zusätzlich auf unsere gemeinsame Karte ein.
 
 MeshMapper prüft, ob eine Nachricht durchs ganze Netz kommt. Dazu braucht es die volle Kette: Ping → Repeater → Beobachter → Internet → Karte. Meshcore-Wardrive fragt stattdessen nur: **Welchen Repeater höre ich von hier aus?** Das beantwortet das Gerät selbst, sofort, ohne dass irgendwer mithören muss. Deshalb braucht diese App keine Region, keinen Beobachter und kein Internet.
 

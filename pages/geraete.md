@@ -34,6 +34,7 @@ Billig, offen, ohne Gehäuse. Ein Fehlkauf kostet nichts.
 - Antennen sind eingebaut, kein Stecker, nichts anzuschrauben
 - Kein Display: alles läuft über die App
 - Kommt mit Meshtastic, wird auf MeshCore umgeflasht → [Firmware flashen](/flashen)
+- Hängt das Tag im Bootloader oder lässt sich nicht koppeln → [Tag reparieren](/wismesh-tag)
 
 > **Geladen wird über ein Magnetkabel, das beiliegt — kein USB-C.** Ist es weg, lädt das Gerät nicht mehr, bis Ersatz da ist. Wer viel unterwegs ist, legt sich ein zweites hin.
 {.is-warning}

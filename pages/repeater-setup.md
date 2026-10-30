@@ -21,8 +21,12 @@ set lon 14.9640
 set advert.interval 0
 set flood.advert.interval 47
 set repeat on
-region allowf at
-region allowf at-ktn
+region allowf *
+region put at
+region put at-ktn
+region put at-sued
+region put europe
+region put at-ktn-<bezirk>
 region save
 ```
 
@@ -162,9 +166,10 @@ Für uns in Kärnten sind folgende Regionen wichtig:
 at
 at-ktn
 at-ktn-(Bezirk nach KFZ-Kennzeichen)
-at-sued</kbd>
+at-sued
+europe</kbd>
 
-Alle auf **Flood Allowed**. `*` steht für Pakete ohne Region-Scope.
+Alle auf **Flood Allowed**. `*` ist keine Wildcard für „alle Regionen“, sondern die Null-Region: Sie steht für Pakete ohne Region-Scope → [Was `*` bedeutet](/netz/einstellungen#was-bedeutet)
 
 Am einfachsten geht das in der App unter **Manage Regions** – jeder Eintrag lässt sich dort einzeln schalten.
 
@@ -181,27 +186,30 @@ region get at-ktn
 
 ```
 region def at at-ktn at-ktn-<bezirk>|at at-sued
+region put europe
 region allowf *
 region allowf at
 region allowf at-ktn
 region allowf at-ktn-<bezirk>
 region allowf at-sued
+region allowf europe
 region save
 ```
 
-Was `region def` macht: Ein Cursor startet bei der Wildcard `*`. Jeder Name wird als Kind des Cursors angelegt, danach rückt der Cursor dorthin. Die Form `name|sprung` legt `name` an und setzt den Cursor anschließend auf `sprung` – so kommt man wieder nach oben, um einen zweiten Ast zu beginnen.
+Was `region def` macht: Ein Cursor startet bei der Wurzel `*`. Jeder Name wird als Kind des Cursors angelegt, danach rückt der Cursor dorthin. Die Form `name|sprung` legt `name` an und setzt den Cursor anschließend auf `sprung` – so kommt man wieder nach oben, um einen zweiten Ast zu beginnen.
 
 Ergibt diesen Baum:
 
 ```
 *
-└── at
-    ├── at-ktn
-    │   └── at-ktn-<bezirk>
-    └── at-sued
+├── at
+│   ├── at-ktn
+│   │   └── at-ktn-<bezirk>
+│   └── at-sued
+└── europe
 ```
 
-`at-sued` hängt also **parallel** zu `at-ktn` unter `at`, nicht darunter.
+`at-sued` hängt also **parallel** zu `at-ktn` unter `at`, nicht darunter. `europe` steht daneben direkt unter `*`.
 
 Einzeln geht es auch:
 
@@ -211,14 +219,18 @@ region allowf at-ktn
 region save
 ```
 
-`region put <name> [parent]` legt an, der zweite Parameter ist die übergeordnete Region. Ohne Angabe hängt sie unter der Wildcard `*`. Blockieren geht mit `region denyf <name>`.
+`region put <name> [parent]` legt an, der zweite Parameter ist die übergeordnete Region. Ohne Angabe hängt sie unter der Wurzel `*`. Seit Firmware v1.15.0 ist sie dabei gleich auf *Flood Allowed*; davor folgt ein `region allowf <name>`. Blockieren geht mit `region denyf <name>`.
 
-Heimatregion und Standard-Scope für selbst erzeugte Pakete:
+Standard-Scope für selbst erzeugte Flood-Pakete:
 
 ```
-region home at-ktn-wo
 region default at-ktn
 ```
+
+Der Standard-Scope gilt für das, was der Repeater **selbst** sendet: seine Flood-Adverts, und Antworten auf Anfragen, deren Scope er nicht erkennt (etwa DIRECT-Anfragen ohne Regions-Code). Ohne ihn gehen diese Pakete ohne Scope hinaus und werden von Repeatern mit `region denyf *` verworfen. **Was ein Repeater weiterleitet, ändert der Standard-Scope nicht**, das bestimmen `allowf` und `denyf`. Welcher Scope bei uns der richtige Standard ist, wird noch gemeinsam abgestimmt. Empfohlen ist hier `at-ktn`. Ausgelesen wird er mit `region default`, gelöscht mit `region default <null>`.
+
+> **Korrektur vom 27.10.2026:** Hier stand zusätzlich `region home at-ktn-wo` als „Heimatregion". In der Firmware v1.18.0 wird die Heimatregion nur gespeichert und angezeigt, ausgewertet wird sie nirgends. Im Quelltext stehen an den Stellen, an denen sie einmal genutzt werden soll, nur Platzhalter-Kommentare. Der Befehl schadet nicht, bewirkt aber nichts. Die Zeile ist deshalb gestrichen. Hat ein Repeater `region home` gesetzt, muss nichts geändert werden.
+{.is-info}
 
 > **`region save` nicht vergessen.** Änderungen gelten sonst nur bis zum nächsten Neustart.
 {.is-warning}
@@ -269,11 +281,16 @@ Das ist gefahrlos. Ein Gast sieht Status, Telemetrie, Nachbarn und die Owner Inf
 
 Offene Repeater sind gute Praxis: Wer wissen will, wie es einem Node geht, muss dann nicht erst jemanden anschreiben.
 
-**Optional:** `set loop.detect moderate` erkennt im Kreis laufende Pakete, `clock sync` stellt die Uhr.
+**Optional:** `set loop.detect moderate` erkennt im Kreis laufende Pakete.
+
+**Uhr:** Nach dem Einrichten einmal `clock sync` geben und mit `clock` kontrollieren. Das Weiterleiten hängt nicht von der Uhr ab, die **Sichtbarkeit** schon: Ein Repeater, dessen Uhr zurückspringt, wird für alle unsichtbar, die ihn schon kannten. Warum das passiert und was dagegen hilft, steht auf [Messen und Prüfen](/messen#die-uhr-clock-time-und-die-falle-clkreboot).
 
 ## 7. Firmware aktualisieren
 
-Am montierten Repeater geht das **ohne Abbau und ohne USB-Kabel** – aber nicht aus der Ferne. Du musst in Funkreichweite von WLAN bzw. Bluetooth sein, also hin.
+Am montierten Repeater geht das **ohne Abbau und ohne USB-Kabel**. Zwei Schritte, die sich trennen lassen:
+
+1. **Den Update-Modus einschalten** geht auch aus der Ferne: In der MeshCore-App als Admin am Repeater anmelden, im Reiter *Command Line* den Befehl eingeben und auf `OK` warten.
+2. **Die Firmware hochladen** geht nur in Reichweite von Bluetooth bzw. WLAN, also aus der Nähe des Geräts. Aufs Dach musst du dafür nicht, unter dem Dach reicht meist.
 
 ```
 start ota
@@ -284,12 +301,47 @@ Was danach passiert, hängt vom Chip ab:
 | Plattform | Beispiele | Was `start ota` tut |
 |---|---|---|
 | **ESP32** | Heltec V3 | Öffnet einen **offenen WLAN-Accesspoint `MeshCore-OTA`**. Die Antwort nennt die Adresse, dort lädst du im Browser die neue Firmware hoch |
-| **nRF52** | RAK, ThinkNode M6, SenseCAP | Startet **BLE-DFU**. Update läuft über Bluetooth, z. B. mit der nRF-Connect-App |
+| **nRF52** | RAK, ThinkNode M6, SenseCAP, T114 | Startet **BLE-DFU**. Das Update läuft über Bluetooth mit der App *nRF Device Firmware Update* |
 
-> **`start ota` nur absetzen, wenn du davorstehst.** Der Befehl lässt sich als Admin auch über Funk schicken – dann steht der Repeater im OTA-Modus und wartet auf jemanden, der nicht kommt. Beim ESP32 kommt dazu, dass ein **offener, unverschlüsselter Accesspoint** aufmacht.
+> **`start ota` nur absetzen, wenn du in Reichweite bist oder gleich hinfährst.** Der Befehl lässt sich als Admin auch über Funk schicken. Dann steht der Repeater im OTA-Modus und wartet auf jemanden, der nicht kommt. Beim ESP32 kommt dazu, dass ein **offener, unverschlüsselter Accesspoint** aufmacht.
 {.is-danger}
 
-Nicht jeder Build hat OTA einkompiliert. Antwortet das Gerät mit `Error`, kann die Firmware es nicht – dann bleibt nur USB.
+Nicht jeder Build hat OTA einkompiliert. Antwortet das Gerät mit `Error`, kann die Firmware es nicht, dann bleibt nur USB.
+
+### nRF52 im Einzelnen (Stand der MeshCore-FAQ)
+
+1. Auf dem Handy die App **nRF Device Firmware Update** laden (iOS und Android, gleiche Bedienung).
+2. Beim [Flasher von MeshCore](https://flasher.meshcore.io) die **ZIP**-Version der Firmware für das Gerät laden, nicht die UF2.
+3. Als Admin anmelden, `start ota` eingeben, auf `OK` warten.
+4. In der DFU-App unter *Settings* **Packet receipt notifications** einschalten und *Number of Packets* auf 10 (RAK) bzw. 8 (T114; 8 geht auch bei RAK) stellen.
+5. Die ZIP-Datei wählen, das Gerät in der Liste wählen und *Upload* tippen. Das dauert einige Minuten.
+
+Findet die App das Gerät nicht: `start ota` noch einmal geben, dann *Force Scanning* in der App einschalten. Bricht es ab: Bluetooth am Handy aus und an, dann Handy neu starten, dann das Gerät in den Bluetooth-Einstellungen des Handys vergessen und über die DFU-App neu verbinden. Ein Companion lässt sich auf diesem Weg erst ab Firmware **v1.15** aktualisieren; ob dieselbe Grenze für Repeater gilt, steht in der FAQ nicht.
+
+> **Das Risiko ist ein abgebrochenes Update.** Bei nRF52-Geräten bleibt der Repeater dann im Bootloader und wartet auf ein USB-Kabel, also auf einen Besuch vor Ort. Die MeshCore-FAQ empfiehlt dafür ausdrücklich den **OTAFIX-Bootloader**. RAK beschreibt bei seinem Bootloader 0.4.4 eine robustere Behandlung von Bluetooth-Updates. Ob das in der Praxis hilft, ist bei uns nicht beobachtet. Wie man ein hängendes RAK-Gerät wieder hochbringt, steht auf [WisMesh Tag](/wismesh-tag).
+{.is-warning}
+
+**Vorsicht beim Vorgehen:**
+
+- Nicht alle Repeater auf einmal. Erst einen leicht erreichbaren, einen Tag beobachten, dann die nächsten.
+- Nur bei guter Akku- bzw. Solarlage und stabilem Handy-Akku. Handy während des Updates nicht sperren und nicht bewegen.
+- Einen Repeater am Dach nicht eigens deswegen anfahren. Beim nächsten ohnehin geplanten Besuch mitnehmen.
+
+> **Korrektur vom 27.10.2026:** Hier stand, das Update gehe „nicht aus der Ferne". Das war zu streng. Anmelden und `start ota` gehen per Funk, nur das Hochladen braucht Nähe. Ebenfalls neu: die nRF-App (vorher stand dort nRF Connect), das Risiko eines abgebrochenen Updates und der Hinweis auf den OTAFIX-Bootloader. Alles nach der MeshCore-FAQ und dem Quelltext von v1.18.0 belegt, bei uns nicht ausprobiert.
+{.is-info}
+
+### Was v1.18.0 (15.10.2026) für Repeater ändert
+
+Beispielstand, aus den Release-Notes von MeshCore ([Blog](https://blog.meshcore.io/2026/10/15/release-1-18-0)). Welche Version unsere Repeater fahren, weiß die Karte nicht.
+
+- Pakete mit Transport-Code 0 gelten jetzt als **ohne Scope** (#3568).
+- Die Schleifenerkennung „minimal" ist jetzt Standard (#3239). `set loop.detect moderate` bleibt eine Option.
+- ACK im Direktmodus wird mit der eingestellten Verzögerung weitergeleitet, vorher war sie 0 (#3573).
+- Mehrere Prüfungen gegen fehlerhafte Pakete (#3386, #3393, #3395).
+- Die Uhrzeit bleibt über Neustarts erhalten (#1896).
+- Die Sperre gegen das Booten bei niedriger Batteriespannung ist auf den meisten nRF52-Boards abgeschaltet (#2377). Wie sich das bei Solar-Repeatern auswirkt, wissen wir nicht.
+
+Die Release-Notes nennen die Prüfungen nicht als Sicherheitskorrektur. Ein dringender Grund zum Update ist in v1.18.0 für Repeater nicht erkennbar. Für Repeater mit Firmware **1.14.0** gilt das nicht: Sie hatte einen Fehler im Advert-Verhalten.
 
 ## 8. Kontrolle
 

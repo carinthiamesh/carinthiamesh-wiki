@@ -31,7 +31,7 @@ Frequenz, Bandbreite und Spreading Factor **müssen übereinstimmen**. Die Codin
 Ebenfalls prüfen:
 
 - **Antenne angeschraubt?** Ohne Antenne senden zerstört den Sendeverstärker – und ein beschädigter Verstärker erklärt jede spätere Suche.
-- **Regionen freigeschaltet**, alle auf „Flood Allowed": `*` · `at` · `at-ktn` · `at-ktn-<bezirk>` · `at-sued`. In der CLI nicht auf `region save` vergessen. Was das bewirkt → [Regionen](/netz/einstellungen#regionen)
+- **Regionen freigeschaltet**, alle auf „Flood Allowed": `*` · `at` · `at-ktn` · `at-ktn-<bezirk>` · `at-sued` · `europe`. In der CLI nicht auf `region save` vergessen. Was das bewirkt → [Regionen](/netz/einstellungen#regionen)
 - **Kanal** vorhanden und richtig geschrieben → [Kanäle](/kanaele)
 
 Details auf [Funkeinstellungen](/netz/einstellungen).
@@ -153,7 +153,7 @@ Zurück zu **Schritt 4**: Line of Sight noch einmal rechnen, diesmal mit ehrlich
 - **Wandert der Empfang mit dem Standort**, war es Punkt a bis c.
 - **Bleibt er auch draußen weg**, ist es eine Abdeckungslücke. Bitte an KÄRNTEN FUNKT melden, mit Koordinaten.
 
-Genau diese Meldungen machen unsere Coverage Map besser als jede Vorhersage.
+Genau diese Meldungen machen unsere [Coverage Map](https://map.carinthiamesh.com/#/rx-coverage) besser als jede Vorhersage. Messen kannst du selbst: [CoreDrive RX](/coredrive).
 
 ---
 

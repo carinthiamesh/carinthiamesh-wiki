@@ -137,6 +137,31 @@ Alles zum Bot — Befehle, Grenzen, Betreiber, Quellcode → **[MeshBot](/meshbo
 
 Der Bot antwortet **nur auf Abruf**, in **einer** Nachricht, und schweigt bei unbekannten Befehlen — Sendezeit ist das knappste Gut im Netz. Bei zu vielen Anfragen antwortet er gar nicht, statt eine Absage zu funken.
 
+## Der Mess-Kanal: #coredrive
+
+Ein Kanal nur für den Uplink-Ping der App [CoreDrive RX](/coredrive). **Zum Mitlesen oder Unterhalten ist er nicht gedacht**, und wer die App nicht benutzt, braucht ihn nicht.
+
+| | |
+|---|---|
+| Name | `#coredrive` |
+| Schlüssel | `5ee4a23452994defa273589f5d515032` |
+
+Der Schlüssel ist aus dem Namen berechnet, wie bei den anderen Hashtag-Kanälen, und steht hier nur zur Kontrolle.
+
+**Wozu:** Wer CoreDrive benutzt, schickt damit ein kurzes Paket in diesen Kanal. Es ist wie jede Kanalnachricht ein Flood und läuft durch das Netz, soweit sein Scope reicht. Ein Teilnehmer meldete am 24.10.2026, dass es bei ihm läuft. Mehr als diese eine Meldung gibt es noch nicht.
+
+**Woher der Kanal auf dem Gerät kommt:** Du musst ihn nicht selbst anlegen, und die App fragt auch nicht nach. Ist der Ping aktiv, liest CoreDrive beim Verbinden die Kanalplätze des Companions und schreibt `#coredrive` in den ersten freien Platz, falls er fehlt. Im Log der App steht dann "adding #coredrive to the companion in channel slot N". Das steht im App-Code, nachgemessen ist es nicht. Mehrere Teilnehmer fanden den Kanal am 24.10.2026 ohne eigenes Zutun auf ihren Geräten. **Der Ping ist standardmäßig an** (Auskunft aus der Runde am 24.10.2026, im Code nicht nachgeprüft), deshalb passiert das jedem, der die App benutzt. Wer den Kanal nicht will, schaltet den Ping in der App aus und löscht den Kanal im Companion; ohne Ping legt die App ihn nicht wieder an.
+
+**Was der Ping misst und was er bringt:** [Wozu der Ping](/coredrive-ping).
+
+**Warum ein eigener Kanal:** Gesprächskanäle wie `#at-ktn` bleiben frei von Messpaketen, und der Ping lässt sich getrennt ausschalten oder zählen. Dasselbe Prinzip wie beim [Bot-Kanal](#der-bot-kanal-at-ktn-bot).
+
+**Wichtig vor dem Einschalten:**
+
+- Jeder Ping kostet **Sendezeit bei allen Repeatern im Scope**, nicht nur bei dir → [Best Practises](/best-practises)
+- Als Hashtag-Kanal ist `#coredrive` **öffentlich**, wie `#at-ktn`. Wer den Namen kennt, liest mit.
+- Der Kanal wird **nicht** nach Discord gespiegelt, siehe [Mitlesen in Discord](#mitlesen-in-discord).
+
 ## Mitlesen in Discord
 
 Seit **31. August 2026** laufen vier Kanäle zusätzlich in den CarinthiaMesh-Server auf Discord, in der Kategorie **live aus dem mesh** — je Funkkanal ein eigener Discord-Kanal:

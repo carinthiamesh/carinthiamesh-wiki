@@ -7,6 +7,8 @@
 
 MeshCore läuft bei uns im Bereich **869,4–869,65 MHz**. Das ist nach der harmonisierten EU-Entscheidung **2006/771/EG** das Band Nr. 54, *„Non-specific short-range devices"*. In Österreich umgesetzt über die Frequenznutzungsverordnung, Anlage 2.
 
+**Die Erlaubnis zum Betrieb steht in einer anderen Vorschrift als die Frequenz**, und das ist die wichtigere der beiden. Die Frequenznutzungsverordnung sagt, *was* in dem Band laufen darf. Dass du es **ohne Antrag** betreiben darfst, steht in der **Generellen-Funkanlagen-Bewilligungsverordnung 2026** — GenBV 2026, BGBl. II Nr. 93/2026, in Kraft seit 15. April 2026. Sie ergeht auf § 28 Abs. 10 TKG 2021 und erteilt die Bewilligung für Funkanlagen in EU-weit harmonisierten Frequenzbereichen **pauschal und kostenfrei**. Deshalb gibt es kein Formular, keine Gebühr und kein Register, in das man sich einträgt.
+
 Für dieses Band gilt:
 
 | Grenzwert | Wert |
@@ -47,7 +49,7 @@ Nein. Die Regulierung gibt ein Band frei, keine einzelne Frequenz. 869,525 und 8
 Nein. Das ist Amateurfunk, ein anderes Thema. Hier reicht ein Name, unter dem man dich ansprechen kann.
 
 **„Ich muss das anmelden."**
-Nein. SRD-Geräte im freigegebenen Band sind anmelde- und gebührenfrei.
+Nein. Die Bewilligung ist pauschal erteilt und kostet nichts — GenBV 2026, BGBl. II Nr. 93/2026. SRD-Geräte im freigegebenen Band sind anmelde- und gebührenfrei, und es gibt kein Register, in das man sich einträgt.
 
 **„915 MHz geht auch."**
 Nein. Das ist die US-Version und in Österreich nicht zulässig. Beim Kauf auf die 868-MHz-Variante achten.

@@ -39,7 +39,7 @@ Welchen Weg du gehst, entscheidet nicht der Hersteller, sondern der Chip. Es gib
 
 - Seeed Wio Tracker L1 Pro
 - SenseCAP T1000-E
-- RAK WisMesh Tag, RAK WisMesh Pocket V2
+- RAK WisMesh Tag ([Reparatur und Bootloader](/wismesh-tag)), RAK WisMesh Pocket V2
 - RAK WisBlock Starter Kit (RAK4631)
 - Elecrow ThinkNode M1, M2, M3
 - XIAO nRF52840 + Wio-SX1262
@@ -116,8 +116,12 @@ Der Path Hash ist die Abkürzung, mit der ein Paket seinen Weg notiert – ein p
 **4. Regionen** – nur bei Repeatern, Room Servern und Observern:
 
 ```
-region allowf at
-region allowf at-ktn
+region allowf *
+region put at
+region put at-ktn
+region put at-sued
+region put europe
+region put at-ktn-<bezirk>
 region save
 ```
 

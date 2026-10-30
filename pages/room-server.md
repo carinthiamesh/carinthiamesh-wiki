@@ -153,19 +153,29 @@ Das ist ein echter **Login**, kein Chat-Öffnen. Dein Gerät schickt eine Anmeld
 
 ## Im CarinthiaMesh
 
-| Name | Standort | Zuletzt gehört |
-|---|---|---|
-| **`AT-SP-Spittal`** | 46,7989 / 13,4977 | **aktiv** (18.08.2026) |
-| `AT-KL-WFR-RS` | Klagenfurt-Land | aktiv, meldet zugleich als [Observer](/observer) an letsmesh.net |
-| `S-G-K Room` | Klagenfurt (46,675 / 14,281) | 07.08.2026, seither verschwunden |
+**Sieben** in Kärnten, Stand 16. Oktober 2026 — **mehr als dreimal so viele wie am 21. September.** Netzweit zählt die Karte 30 Räume.
 
-<!-- TODO: Betreiber und Gastpasswort von AT-SP-Spittal und AT-KL-WFR-RS sind unbekannt. Wer weiß mehr? -->
+| Name | Standort | Zuletzt gehört | Anmerkung |
+|---|---|---|---|
+| `AT-LV8-ADL864-Spittal R` | Spittal, 46,8068 / 13,4340 | 16.10.2026 | **Neu seit 06.10.2026, und seither der stärkste Raum Kärntens:** 20 Adverts, 1548 Weiterleitungen in 24 h, in 48 Stunden 1166 Paketpfade und 7-mal an erster Stelle (am 07.10. 680 und 37). Steht 130 m vom Repeater `AT-LV8-ADL864-Spittal 1`, also am selben Standort — genau die Lage, vor der oben unter [Sendezeit](#sendezeit-warum-der-standort-so-wichtig-ist) gewarnt wird |
+| `AT-LV8-ADL864-Roomserve` | Spittal, 46,8067 / 13,4344 | 11.10.2026 | **Neu seit 05.10.2026**, neun Adverts, 37 Weiterleitungen in 24 h. Der Name ist bei 23 Zeichen abgeschnitten — gemeint war offenbar `…-Roomserver`. **Die Ankündigung vom 07.10., er falle am 13.10. heraus, ist nicht eingetroffen — er hat sich am 11.10. noch einmal gemeldet;** neuer Fensterrand ist der 18.10. |
+| `AT-LV8-ADL864Spittal RS` | Spittal, 46,8067 / 13,4344 | 06.10.2026 | **Neu seit 06.10.2026 — der dritte Schlüssel an derselben Stelle innerhalb von 22 Stunden.** Fünf Adverts, 13 Weiterleitungen in 24 h am 07.10. **Drei Room-Server-Schlüssel auf 30 Metern sind zwei Reflashes**, und jeder davon ist für die Karte ein neuer Knoten. **Seit 13.10.2026 nicht mehr in der Karte, wie angekündigt** |
+| `AT-K-S_G_K Room` | Klagenfurt, 46,6746 / 14,2807 | 14.10.2026 | 37 Adverts, 18 Weiterleitungen in 24 h. Hieß bis Ende August `S-G-K Room` — erst die Umbenennung auf `AT-<Bezirk>-<Name>` hat ihn für Auswertungen auffindbar gemacht |
+| `AT-VL-DobratschEcho📢` | Nötsch, 46,5887 / 13,6206 | 14.10.2026 | Seit 01.09.2026, 31 Adverts, 47 Weiterleitungen in 24 h. Steht 20 m vom Repeater `AT-VL-Nötsch` und dem dortigen Observer, also am selben Standort — auch hier die Lage, vor der oben gewarnt wird |
+| `OE8JMT room Server` | Preitenegg, 46,9392 / 14,9279 | 11.10.2026 | Seit 02.10.2026, 24 Adverts, 9 Weiterleitungen in 24 h. **Er hieß erst `OE8JMT-Room-Server`, dann `OE8JMT Room Server`, am 07.10. `Heltec Room` (der Werksname der Firmware) und heißt jetzt `OE8JMT room Server`** — gleicher Schlüssel. **Fällt am 18.10. aus der Karte**; seit dem 16.10. steht am selben Mast `AT-WO-Preitenegg-ROOM`, der das Schema trifft. Am 07.10. war dieser Raum die Schlüsselstelle des Lavanttals (76 Pfade, 76-mal an erster Stelle); heute trägt die Strecke der Repeater `AT-WO-Preitenegg-REP` → [Repeaterliste](/repeater#preitenegg-trägt-obwohl-die-rechnung-zu-sagt) |
+| `AT-WO-Preitenegg-ROOM` | Preitenegg, 46,9392 / 14,9279 | 16.10.2026 | **Neu seit 16.10.2026, 11:49, auf dem Mast von `AT-WO-Preitenegg-REP`** und nach Schema benannt — das ist der Name, den der Raum hier am 07.10. haben sollte. Sieben Adverts, 50 Weiterleitungen in 24 h. **Der alte Schlüssel `OE8JMT room Server` steht noch in der Karte und fällt am 18.10. heraus** |
+| `AT-SV-Room-Server` | Lorenziberg, 46,7555 / 14,3381 | 16.10.2026 | **Neu seit 11.10.2026**, 2,4 km nordwestlich des Repeaters `AT-SV-Lorenziberg`. 26 Adverts, 477 Weiterleitungen in 24 h, in 48 Stunden 176 Pfade und 27-mal an erster Stelle; der Observer `AT-SV-Observer` sieht ihn 312-mal in Pfaden — er steht in dessen Einzugsbereich |
 
-**Betreiber und Gastpasswort sind bei keinem dokumentiert.** Wer hinein will, fragt auf `#at-ktn` — Passwörter gehören nicht in ein öffentliches Wiki.
+**Betreiber und Gastpasswort sind bei keinem der sieben dokumentiert.** Wer hinein will, fragt auf `#at-ktn` — Passwörter gehören nicht in ein öffentliches Wiki.
 
-`S-G-K Room` folgt nicht dem Namensschema `AT-<Bezirk>-<Name>` und war deshalb auf der Karte schwer zuzuordnen → [Repeaterliste](/repeater#repeater-im-carinthiamesh)
+> **Fünf der sieben sind jünger als zwei Wochen, und bei keinem weiß hier jemand, wie man hineinkommt.** Ein Raum, in den niemand kommt, ist Sendezeit ohne Nutzen — und ein Raum pusht jeden Beitrag **je Client einzeln** per `sendDirect`, siehe [Sendezeit](#sendezeit-warum-der-standort-so-wichtig-ist). **Wer einen aufgesetzt hat: Zugang in die Owner-Info oder eine Zeile auf `#at-ktn`.**
+{.is-warning}
 
-Wenn du ihn betreibst oder einen weiteren aufstellst: hier eintragen.
+**Die Frage von Ende August ist beantwortet, und zwar mit Ja.** Hier stand, ob im oberen Drautal noch ein Room Server steht, sei offen und nicht widerlegt. **Seit dem 05.10. standen dort drei Schlüssel, zwei davon stehen heute noch in der Karte.** Die beiden alten Räume bleiben trotzdem weg, beide aus dem Sieben-Tage-Fenster gefallen und seither nicht zurück: `AT-SP-Spittal` (46,7989 / 13,4977, zuletzt 18.08.2026, zeitweise mit zwei Schlüsseln 800 m auseinander) und `AT-KL-WFR-RS` in Klagenfurt-Land, der am 14.08.2026 ein einziges Advert gesendet hatte und zugleich als [Observer](/observer) an letsmesh.net meldete. **Dasselbe Gerät ist keiner der neuen** — die Schlüssel sind andere. **Aus der Karte gefallen heißt nicht abgebaut.**
+
+<!-- TODO: Betreiber und Gastpasswort aller sieben laufenden Räume sind unbekannt. Wer weiß mehr? -->
+
+Wenn du einen betreibst oder einen weiteren aufstellst: hier eintragen → [Repeaterliste](/repeater#room-server) führt dieselben sieben mit.
 
 Mehr zu den Rollen → [Rollen](/rollen)
 

@@ -71,11 +71,13 @@ Alles, was an einem Mast, Dach oder Gipfel hängt:
 
 + [Kein Empfang?](/empfang) – Fehlersuche der Reihe nach
 + [Verbindungen messen](/messen) – Trace, Ping und neighbors richtig einsetzen
-+ [Wardriving](/wardriving) – herumfahren und messen, wo das Netz wirklich hinreicht
++ [CoreDrive RX](/coredrive) – messen, wo du das Netz wirklich empfängst, auf unserer eigenen Karte
++ [Wardriving](/wardriving) – die Gegenrichtung: senden und prüfen, ob man dich hört
 
 ### Netz beobachten und ausbauen
 
 + [Node-Karte](/netz/karte) – wer ist wo, wo fehlt was, und wie ein Knoten überhaupt hineinkommt
++ [Was die Empfangskarte zeigt](/coredrive-auswertung) – wo das Netz gemessen wurde, wo es dünn ist, wohin man fahren sollte
 + [Mitlesen in Discord](/kanaele#mitlesen-in-discord) – vier Kanäle live im Discord-Server, ohne Gerät
 + [Observer einrichten](/observer) – mithören und ans Netz melden, plus [wer gerade mitschreibt](/observer#wer-gerade-mitschreibt)
 + [Netzwache](/netzwache) – meldet Ausfälle und berichtet wöchentlich über das Netz

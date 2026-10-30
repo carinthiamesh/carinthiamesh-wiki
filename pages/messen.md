@@ -128,7 +128,59 @@ Bleibt die Verbindung auf 250 kHz stehen und auf 62,5 kHz nicht, liegt es am Fre
 
 **Warum das wichtig ist:** Adverts tragen den Zeitstempel der Uhr des Senders, und der Empfänger verwirft jedes Advert, das **nicht neuer** ist als das zuletzt gespeicherte — als Replay-Schutz, stillschweigend. Ein Repeater mit falsch stehender oder zurückgesetzter Uhr wird dadurch für alle unsichtbar, die ihn schon einmal gesehen haben.
 
+**Warum die Uhr überhaupt springt:** Die nRF52-Geräte (RAK, T114, Xiao) haben keine batteriegepufferte Uhr, sie zählen die Zeit per Software mit. Nach einem Neustart, etwa bei leerem Akku oder einem Spannungseinbruch, ist sie weg. Die Abweichung im laufenden Betrieb ist dagegen klein. Ein bis zwei Minuten sind für das Weiterleiten unerheblich, nur ein **Rücksprung** schadet. Die Zeit zu verlieren ist deshalb ein Hinweis auf einen Neustart. Seit Firmware **v1.18.0** bleibt die Uhrzeit über Neustarts erhalten. Wie weit das bei einem völligen Spannungsverlust trägt, haben wir nicht geprüft.
+
+**Echtzeituhr nachrüsten:** Aus der Gruppe wird berichtet, dass ein Modul mit **DS3231** am I²C (günstig als Zehnerpack mit Knopfzelle zu haben) den Verlust der Zeit verhindert. Beim Start wird es erkannt, wenn es richtig angelötet ist, und die Zeit muss einmal gestellt werden. Das ist ein Erfahrungsbericht und bei uns nicht geprüft. Wie lange die Knopfzelle hält, ist offen.
+
+### Meldung `cannot go backwards`: was tun?
+
+`clock sync` stellt die Uhr nur vor, nie zurück. Kommt die Meldung, ist die Uhr des Repeaters **gleich oder weiter** als die Zeit des Geräts, von dem du synchronisierst. Zwei Möglichkeiten:
+
+1. **Dein Companion geht nach** (Neustart, Handy ohne automatische Zeit). Das ist der häufigere Fall. Den Companion korrigieren, am Repeater ändert sich nichts.
+2. **Der Repeater geht vor.** Wahrscheinlich wurde er früher von einem Gerät mit zu weit vorne stehender Uhr synchronisiert.
+
+So prüfst du es:
+
+1. Am Repeater `clock` lesen. Die Anzeige ist UTC (Kärnten: Winter +1 Stunde, Sommer +2).
+2. Mit einer verlässlichen UTC-Zeit vergleichen.
+3. Geht nur dein Gerät falsch: dort korrigieren, fertig.
+4. Geht der Repeater nur wenige Minuten vor: **so lassen**. Für das Weiterleiten spielt das keine Rolle.
+5. Geht er um Stunden oder mehr vor, hilft nur der Weg über `clkreboot`:
+
+```
+clkreboot          setzt auf 15.05.2024 und startet neu
+(neu anmelden)
+clock sync         übernimmt die Zeit vom Companion
+clock              kontrollieren
+```
+
+**Die eigene Uhr vorher prüfen:** `clock sync` übernimmt die Zeit des Companions, auch wenn sie falsch ist. Steht sie zu weit vorn, ist der Repeater danach wieder zu weit vorn.
+
+**Bis zum `clock sync` steht der Repeater auf 2024** und ist für alle unsichtbar, die ihn kennen. Er leitet weiter, nur seine Adverts werden verworfen. Deshalb gleich hinterher synchronisieren.
+
+**Auch nach dem Synchronisieren bleibt er eine Weile unsichtbar,** und zwar so lange, wie die Uhr vorging. Geräte, die in der Zeit ein Advert von ihm gesehen haben, haben sich den späteren Zeitstempel gemerkt und verwerfen alle Adverts mit kleineren, bis die echte Zeit ihn eingeholt hat. Bei einem Tag Vorlauf ist das ein Tag. Wer nicht warten will, löscht den Kontakt in der App und nimmt ihn neu auf.
+
+> **Praxisbericht vom 28.10.2026:** Ein Repeater zeigte den 29.10., obwohl erst der 28.10. war, und `clock sync` antwortete mit `cannot go backwards`. Nach `clkreboot` und `clock sync` stand die Uhr wieder richtig. Dass die Adverts danach bei den Geräten wieder ankamen, ist nicht geprüft.
+{.is-info}
+
 Steht bei einem Kontakt in der App ein Advert vom **15. Mai 2024**, ist das keine Zufallszahl, sondern genau dieser Rücksetzwert. Fehlersuche dazu → [Kein Empfang?](/empfang)
+
+### Stand der Uhren im Netz (28.10.2026)
+
+Aus den Adverts der Karte gerechnet, ohne einen Funkruf: Zeitstempel im Advert minus Empfangszeit am Observer. Fenster 27.10. 03:00 bis 28.10. 11:10 UTC. **52 von 76 Repeatern hatten in der Zeit ein Advert, 36 davon stimmten, 14 lagen grob daneben.** Die übrigen 24 sind ungeprüft, nicht in Ordnung.
+
+| Abweichung | Repeater |
+|---|---|
+| rund −810 bis −895 Tage (Stand Mai 2024, Rücksetzwert von `clkreboot`) | `AT-VI-Dobratsch`, `AT-VL-Nötsch-KF-Spare-`, `AT-VI-Goritschach`, `AT-VL-Oberthörl`, `AT-VI-KF-Test-01`, `AT-SP-Pusarnitz`, `AT-VI-KFHQ` |
+| rund −240 Tage (Stand Februar 2026) | `AT-WO-St.Andrä`, `AT-WO-Preitenegg-RP`, `AT-KL-Lambichl` |
+| rund +28 Stunden | `AT-VL-Nötsch`, `AT-K-Waldy-SolarRepeate`, `AT-SP-MillstätterAlm`, `AT-WO-V3` |
+
+- **`AT-VI-Dobratsch`** wurde am 28.10. um 07:20 UTC zurückgesetzt, `clock sync` folgte. Das letzte Advert im Fenster stammt noch von vor der Synchronisation, der Wert ist also überholt.
+- Zwei Knoten sind im Fenster gesprungen, also korrigiert oder neu gestartet worden: `AT-WO-Klippitzthörl-PV` (heute richtig, zuvor rund 2,4 Jahre nach) und `AT-SP-Sachsenburg Room`.
+- **Vier Repeater mit denselben +28 Stunden** deuten auf eine gemeinsame Quelle hin, etwa ein Gerät, von dem sie gestellt wurden. Das ist eine Vermutung, belegt ist es nicht.
+- Ein Wert um −240 Tage ist kein `clkreboot`-Rücksetzwert. Was ihn auslöst, ist nicht geklärt.
+
+**Was zu tun ist:** `clock` am Repeater lesen, bei falscher Zeit nach dem Ablauf oben vorgehen. Die Zahlen sind gerechnet, nicht am Gerät gemessen, und ein Wert aus einem einzelnen Advert kann schon überholt sein.
 
 ---
 

@@ -89,7 +89,7 @@ Wer auf SF7 wechselt, verliert rund 2,5 dB Empfindlichkeit, die Grenze rückt al
 
 ### Mit GPS wird daraus eine Karte
 
-Loggst du zusätzlich die **Position** mit, entsteht aus den Messwerten eine echte Abdeckungskarte: wo welcher Repeater mit welcher Reserve zu hören war. Das ist die Grundlage, um Löcher im Netz zu belegen statt zu vermuten.
+Loggst du zusätzlich die **Position** mit, entsteht aus den Messwerten eine echte Abdeckungskarte: wo welcher Repeater mit welcher Reserve zu hören war. Das ist die Grundlage, um Löcher im Netz zu belegen statt zu vermuten. Die App dafür heißt [CoreDrive RX](/coredrive) und trägt alles auf unsere gemeinsame Karte ein.
 
 Solche Rohdaten sind in der Telegram-Gruppe ausdrücklich willkommen, auch unaufbereitet. Lieber eine Textdatei mit Zeitstempeln als gar nichts → [Mitmachen](/mitmachen)
 

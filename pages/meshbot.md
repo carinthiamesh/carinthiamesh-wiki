@@ -36,6 +36,7 @@ In der App einen Kanal anlegen und als Namen `#at-ktn-bot` eintragen — den Sch
 | `!sonne [ort\|lat lon]` | `!sun` | `Sonne: auf 06:04, unter 20:15, dunkel 20:48 (noch 1h03)` |
 | `!netz` | `!status` | `Netz KTN: 29/33 aktiv, Weiterl. 2578/1h 31977/24h, stärkster WO-Pölling (395)` |
 | `!mond [ort\|lat lon]` | `!moon` | `Mond: auf 10:28, unter 21:33, zunehmend 17%` |
+| `!events` | `!event`, `!termine` | `Event: Mesh-Treffen, Villach - 14.11. 10:00 (in 29 Tagen)` |
 | `!sicht <lat,lon> <lat,lon>` | `!los` | `Sicht 18.4km: FREI, Fresnel 100% (enger bei km17.5, 1347m)` |
 | `!hoehe <lat,lon>` | `!seehoehe` | `Hoehe 46.6719,13.8902: 1478m (EU-DEM 25m)` |
 | `!dist <lat,lon> <lat,lon>` | `!entfernung` | `37.9km, Peilung 312 NW (zurueck 132 SO)` |
@@ -49,7 +50,7 @@ In der App einen Kanal anlegen und als Namen `#at-ktn-bot` eintragen — den Sch
 | `!quota` | `!kontingent`, `!rest` | `Kontingent: 44/50 pro 1h00 frei (inkl. dieser Antwort). Bot 12/12 pro 10min` |
 | `!ping` | | `MeshBot OK, up 3d4h, 42 cmds` |
 | `!frag <frage>` | `!frage`, `!ask`, `!ki` | `KI: Ein Repeater verstärkt und weiterleitet Signale im Funknetz.` |
-| `!version` | `!ver`, `!stand` | `MeshBot 1.7.0: Direktnachrichten: fragst du direkt, antworte ich direkt` |
+| `!version` | `!ver`, `!stand` | `MeshBot 1.8.0: Neu: !events nennt den naechsten Termin` |
 | `!help [cmd\|gruppe]` | `!hilfe` | Übersicht — mit Befehl dahinter die Einzelheiten |
 
 ### Hilfe im Funknetz
@@ -57,7 +58,7 @@ In der App einen Kanal anlegen und als Namen `#at-ktn-bot` eintragen — den Sch
 Drei Stufen: alle Befehle, eine Gruppe, ein einzelner Befehl.
 
 ```
-!help            25 Befehle in 5 Gruppen: wetter berg standort netz sonst | !help <thema>
+!help            26 Befehle in 5 Gruppen: wetter berg standort netz sonst | !help <thema>
 !help berg       Berg: !gipfel !sota !az !spot !sonne !mond
 !help az         !az <lat lon> stehst du in der SOTA-Aktivierungszone? Polygon von SOTLAS
 !help pfad       Aliase werden mitaufgelöst — das ist die Hilfe zu !wo
@@ -65,7 +66,7 @@ Drei Stufen: alle Befehle, eine Gruppe, ein einzelner Befehl.
 
 Gruppen sind `wetter`, `berg`, `standort`, `netz` und `sonst`.
 
-Ist `!frag` abgeschaltet, nennt die Übersicht 24 Befehle und führt ihn nicht auf — ein beworbener Befehl, der schweigt, sieht aus wie ein kaputter Bot.
+Ist `!frag` abgeschaltet, nennt die Übersicht 25 Befehle und führt ihn nicht auf — ein beworbener Befehl, der schweigt, sieht aus wie ein kaputter Bot.
 
 **Bis August 2026 kam auf `!help` die flache Liste aller Befehle.** Die war 114 Zeichen lang und wurde damit als **167-Byte-Paket** ausgesendet — eine Größe, die im Netz nicht zuverlässig ankommt. An einem gemessenen Tag lagen neun von 2400 Paketen über 160 Byte, und zwei `!help`-Antworten hintereinander wurden von keinem Repeater wiederholt, während kürzere Antworten davor und danach durchgingen.
 
@@ -274,6 +275,28 @@ Ortsverzeichnis, Schreibweisen und Tippfehler-Toleranz sind innerhalb Kärntens 
 
 ---
 
+## Termine: `!events`
+
+`!events` nennt **genau einen** Termin: den nächsten, der noch nicht vorbei ist. Eine Liste mit fünf Daten ist nicht das, was jemand auf dem Funk abfragt, und jede Zeile kostet Sendezeit.
+
+```
+!events          Event: Mesh-Treffen, Villach - 14.11. 10:00 (in 29 Tagen)
+```
+
+Aliase sind `!event` und `!termine`. **Das Beispiel ist erfunden** — was tatsächlich in der Liste steht, sagt der Bot.
+
+Wie die Antwort aussieht:
+
+| Lage | Antwort |
+|---|---|
+| Termin in der Zukunft | `Event: <Name>, <Ort> - 14.11. 10:00 (in 29 Tagen)`, am Tag selbst `(heute)`, am Vortag `(morgen)` |
+| Mehrtägig, läuft gerade | `... (laeuft bis 15.11.)` |
+| Nichts geplant | `Events: keine geplant` |
+
+**Wann ein Termin als vorbei gilt:** Ohne Uhrzeit zählt er den ganzen Tag, mit Uhrzeit bis zu dieser Uhrzeit, ein mehrtägiger bis zum Ende seines letzten Tages. Danach springt die Antwort auf den nächsten.
+
+**Woher die Termine kommen:** Es gibt **keine Quelle im Netz.** Die Termine stehen in einer Liste, die jemand von Hand pflegt. Eine Änderung gilt sofort, der Bot muss nicht neu gestartet werden. Ein Eintrag, den der Bot nicht lesen kann, wird übersprungen und im Protokoll vermerkt — ein Tippfehler legt den Befehl nicht für alle lahm. Ist die ganze Datei unlesbar, bleibt die letzte gute Liste stehen. Wer einen Termin aufgenommen haben möchte, meldet ihn wie jeden anderen Wunsch → [Betrieb](#betrieb).
+
 ## Unbekannten Repeater auflösen: `!pfad`
 
 > Im „Set Path"-Fenster steht `<Unknown Repeater d733>`. Der Hash ist der Anfang des Public Key — und bisher brauchte man einen Rechner mit Internet, um daraus einen Namen zu machen → [Pfad-Hashes auflösen](/repeater#pfad-hashes-auflösen). Genau den hat man im Gelände nicht.
@@ -473,6 +496,7 @@ Zwei Zahlen, zwei verschiedene Bremsen: **Kontingent** ist die Stunde der Sendeb
 | `!netz` | Karten-API von map.carinthiamesh.com, gezählt über Stunde und Tag |
 | `!wo`, `!pfad` | dieselbe Karten-API. Der Hash ist der Anfang des `public_key` |
 | `!sonne`, `!zeit` | gerechnet, keine Quelle |
+| `!events` | **keine Quelle im Netz** — eine von Hand gepflegte Liste im Bot. Siehe [Termine](#termine-events) |
 | `!relais` | [RelaisBlick](https://relaisblick.oeradio.at), Datenbestand im Bot hinterlegt |
 | `!frag` | **keine Quelle** — ein Sprachmodell, selbst betrieben. Siehe unten |
 | `!frag`, Rückfall | deutschsprachige Wikipedia, erster Satz des Artikels, mit `WP:` gekennzeichnet |
@@ -704,7 +728,7 @@ Der Code ist öffentlich und gemeinfrei. Wer ihn in einem anderen Netz einsetzen
 - Docker auf einem Rechner, der durchläuft
 - rund 100 MB Arbeitsspeicher
 
-Alles Weitere steht im README des Projekts: Konfiguration, Not-Aus, Aktualisieren der Relais- und Stationsdaten.
+Alles Weitere steht im README des Projekts: Konfiguration, Not-Aus, Aktualisieren der Relais- und Stationsdaten und die Pflege der Terminliste für `!events`.
 
 > **Ein zweiter Bot im selben Funknetz ist keine gute Idee.** Zwei Bots antworten auf denselben Befehl doppelt und verdoppeln die Sendezeit. Wer einen eigenen betreibt, nimmt einen eigenen Kanal.
 {.is-warning}

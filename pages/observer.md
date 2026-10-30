@@ -9,21 +9,25 @@ Aus den Meldungen vieler Observer entsteht die Netzkarte: Wer hat welches Paket 
 
 ## Wer gerade mitschreibt
 
-Stand 6. September 2026, 22:00. **Sechs Observer** melden ans Netz, alle sechs aktiv — jeder hat in der letzten Stunde Pakete geliefert:
+Stand 21. September 2026, 12:00. **Sechs Observer** melden ans Netz, alle sechs aktiv — jeder hat in der letzten Stunde Pakete geliefert, und in den letzten 24 Stunden hat keiner eine einzige Stunde ausgelassen:
 
 | Observer | Gegend | seit | Pakete 24 h | letzte Stunde | Pakete gesamt |
 |---|---|---|---:|---:|---:|
-| `AT-SP-GaSt-Observer` | Spittal, 46.80 / 13.49 | 02.09. | 10.917 | 692 | 42.219 |
-| `AT-VL-Nötsch-ObsBot` | Gailtal, 46.59 / 13.62 | 07.08. | 9.125 | 573 | 210.963 |
-| `AT-WO-Observer` | Lavanttal | 08.07. | 7.502 | 378 | 410.267 |
-| `AT-SV-Observer` | Knappenberg | 12.08. | 6.343 | 359 | 221.087 |
-| `AT-KL-WFR-Observer` | Lambichl, 46.58 / 14.28 | 03.09. | 3.465 | 277 | 9.810 |
-| `AT-SP-oe8dle-Observer` | Spittal | 07.08. | 3.425 | 197 | 35.076 |
+| `AT-SP-GaSt-Observer` | Spittal, 46.80 / 13.49 | 02.09. | 11.048 | 482 | 213.753 |
+| `AT-VL-Nötsch-ObsBot` | Gailtal, 46.59 / 13.62 | 07.08. | 7.887 | 371 | 344.673 |
+| `AT-WO-Observer` | Lavanttal | 08.07. | 6.727 | 287 | 524.731 |
+| `AT-SP-oe8dle-Observer` | Spittal | 07.08. | 3.108 | 132 | 87.741 |
+| `AT-KL-WFR-Observer` | Lambichl, 46.58 / 14.28 | 03.09. | 3.047 | 123 | 41.003 |
+| `AT-SV-Observer` | Knappenberg | 12.08. | 2.616 | 125 | 342.885 |
 
-> **Korrektur an dieser Tabelle.** Bis zum 5. September stand die letzte Spalte hier als „Pakete 24 h" – tatsächlich war es die **Gesamtzahl seit dem ersten Tag**. Das ist nicht dasselbe und stellt die Liste auf den Kopf: Nach der Gesamtzahl führt `AT-WO-Observer` mit weitem Abstand, weil er seit Juli läuft. In den letzten 24 Stunden liegt der erst vier Tage alte `AT-SP-GaSt-Observer` um fast die Hälfte darüber. Beide Spalten stehen jetzt da, die Sortierung folgt den 24 Stunden.
+> **Korrektur an dieser Tabelle.** Bis zum 5. September stand die letzte Spalte hier als „Pakete 24 h" – tatsächlich war es die **Gesamtzahl seit dem ersten Tag**. Das ist nicht dasselbe und stellt die Liste auf den Kopf: Nach der Gesamtzahl führt `AT-WO-Observer` mit weitem Abstand, weil er seit Juli läuft. In den letzten 24 Stunden liegt der erst drei Wochen alte `AT-SP-GaSt-Observer` deutlich darüber. Beide Spalten stehen jetzt da, die Sortierung folgt den 24 Stunden.
 {.is-warning}
 
-**Der jüngste hört am meisten.** `AT-SP-GaSt-Observer` läuft seit dem 2. September und liegt beim Durchsatz vor allen anderen — gegenüber dem älteren Spittaler Observer das Dreifache, 692 Pakete in der letzten Stunde gegen 197. Woran das liegt, sagen die Daten nicht: `AT-SP-oe8dle-Observer` meldet keine Position, ein Vergleich der Standorte ist damit nicht möglich. Zwei im selben Bezirk sind trotzdem kein Widerspruch — was ein Observer hört, entscheidet seine Lage und nicht sein Alter.
+**Die sechs zusammen haben in 24 Stunden 34.433 Empfänge gemeldet — es waren aber nur 3.981 verschiedene Pakete.** Jedes Paket wird also im Schnitt rund neunmal registriert, weil es über mehrere Hops läuft und dabei von jedem Observer in Hörweite jedes Mal neu gehört wird. Wer die Spalte „Pakete 24 h" als Verkehrsaufkommen liest, liest sie falsch: Sie zählt **Empfangsereignisse**, nicht Nachrichten → [Das Netz in Zahlen](/repeater-auswertung)
+
+**Der jüngste hört am meisten, und der Abstand ist gewachsen.** `AT-SP-GaSt-Observer` läuft seit dem 2. September und liegt mit 11.048 Paketen in 24 Stunden weiter vor allen anderen — gegenüber dem älteren Spittaler Observer das Dreieinhalbfache. Woran das liegt, sagen die Daten nicht: `AT-SP-oe8dle-Observer` meldet keine Position, ein Vergleich der Standorte ist damit nicht möglich. Zwei im selben Bezirk sind trotzdem kein Widerspruch — was ein Observer hört, entscheidet seine Lage und nicht sein Alter.
+
+**`AT-SV-Observer` hat sich mehr als halbiert** — 6.343 Pakete in 24 Stunden am 6. September, 2.616 am 21. September, damit vom vierten auf den letzten Platz. **Ein Ausfall ist es nicht:** In den 24 Stunden vor dem Abgleich hat er in jeder einzelnen Stunde gemeldet, zwischen 51 und 153 Paketen. Er hört weniger, er hört nicht seltener. **Auffällig ist, was am selben Standort passiert ist:** Der Repeater `AT-SV-Knappenberg-PV` ist im selben Zeitraum von 2338 auf 54 Weiterleitungen in 24 Stunden gefallen und taucht in keinem aufgelösten Paketpfad mehr auf → [Repeaterliste](/repeater#technischer-stand). Ob beides zusammenhängt, lässt sich aus den Daten nicht sagen. Wer in Knappenberg etwas umgestellt hat: kurze Meldung auf `#at-ktn`.
 
 **Der Apostroph im Namen ist weg.** Der Lambichler Observer hieß bis zum 4. September `AT'KL-WFR-Observer` und fiel damit aus jeder Auswertung, die nach `AT-<Bezirk>-` filtert. Jetzt steht er richtig da. Das ist die Art Kleinigkeit, die man nur findet, wenn jemand die Liste durchsieht.
 
@@ -72,7 +76,7 @@ Beide sind erprobt. Der Unterschied liegt nur darin, wie die Bridge läuft und w
 
 **Teil A ist für beide gleich** – der Node muss so oder so geflasht und eingestellt sein.
 
-> **Es gibt noch einen dritten Weg, den wir nicht selbst gegangen sind.** Manche Firmware meldet direkt an MQTT, ohne Companion und ohne Bridge daneben — dann wird ein bestehender **Repeater oder Room Server** selbst zum Observer. In Kärnten laufen zwei so: `AT-SP-9872-SAPPL-REP` und `AT-KL-WFR-RS`, beide mit einem `letsmesh.net-dev`-Build. Sie melden nicht an unseren Broker, sondern an **letsmesh.net** — und tauchen trotzdem auf der Abdeckungskarte auf, weil MeshMapper aus beiden Brokern liest und die Daten entdoppelt. Wie das eingerichtet wird, steht bei [MeshMapper](https://wiki.meshmapper.net/mqtt-main/), dort auch Varianten für Home Assistant und PyMC. Wenn du es zum Laufen bringst: **bitte hier ergänzen.**
+> **Es gibt noch einen dritten Weg, den wir nicht selbst gegangen sind.** Manche Firmware meldet direkt an MQTT, ohne Companion und ohne Bridge daneben — dann wird ein bestehender **Repeater oder Room Server** selbst zum Observer. In Kärnten laufen zwei so: `AT-SP-9872-SAPPL-REP` und `AT-KL-WFR-RS`, beide mit einem `letsmesh.net-dev`-Build. **`AT-KL-WFR-RS` ist seit August aus unserer Karte gefallen** — was nichts darüber sagt, ob er noch an letsmesh.net meldet; unsere Karte kennt ihn nur über Funk. Sie melden nicht an unseren Broker, sondern an **letsmesh.net** — und tauchen trotzdem auf der Abdeckungskarte auf, weil MeshMapper aus beiden Brokern liest und die Daten entdoppelt. Wie das eingerichtet wird, steht bei [MeshMapper](https://wiki.meshmapper.net/mqtt-main/), dort auch Varianten für Home Assistant und PyMC. Wenn du es zum Laufen bringst: **bitte hier ergänzen.**
 {.is-info}
 
 Wenn du dich nicht entscheiden kannst: Docker, wenn ohnehin ein Server läuft. Sonst der Systemdienst, das ist der kürzere Weg.
@@ -219,7 +223,18 @@ set owner.info 📌 Standort|📻 Gerät|📡 Antenne|🌐 Regions aktiv|✉ dei
 
 **Regionen** freischalten – in der App unter *Manage Regions*, alle auf „Flood Allowed":
 
-`*` · `at` · `at-ktn` · `at-ktn-<bezirk>` · `at-sued`
+`*` · `at` · `at-ktn` · `at-ktn-<bezirk>` · `at-sued` · `europe`
+
+### Regionen prüfen mit CoreScope
+
+Problem: Ein Repeater ohne freigeschaltete Region sieht auf der Karte gesund aus. CoreScope hat dafür die Seite *Scope audit*. Sie stellt die konfigurierten und die beobachteten Scopes je Repeater nebeneinander.
+
+Die Seite der **konfigurierten** Scopes bleibt leer, solange sie niemand beim Repeater abfragt. Das geht auf zwei Wegen:
+
+- über einen ESP32-Observer mit der Neighbour-Report-Firmware (`set mqtt.neighbors on`)
+- über die App [CoreDrive RX](/coredrive) in Reichweite des Repeaters
+
+Was ein Scope ist und was `*` bedeutet → [Regionen](/netz/einstellungen#regionen)
 
 Beides ausführlich erklärt auf [Repeater Setup Guide](/repeater-setup).
 

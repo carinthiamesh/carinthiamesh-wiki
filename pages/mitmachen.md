@@ -19,9 +19,13 @@ Vor dem Aufstellen auf die [Karte](https://map.carinthiamesh.com/) schauen, ob d
 
 Ein Observer hört mit und meldet jedes gehörte Paket. Er sendet nichts und braucht keinen erhöhten Standort — ein Node im WLAN und irgendein Rechner, der ohnehin durchläuft, genügen.
 
-**Daraus entstehen beide Karten** — die [Node-Karte](https://map.carinthiamesh.com/) und die [Abdeckungskarte](https://klu.meshmapper.net/). Ein Observer sieht einen Ausschnitt, zehn sehen das Netz. Aus dem Lavanttal und dem Osten meldet bisher fast niemand.
+**Daraus entsteht die [Node-Karte](https://map.carinthiamesh.com/).** Ein Observer sieht einen Ausschnitt, zehn sehen das Netz. Aus dem Lavanttal und dem Osten meldet bisher fast niemand.
 
-Erster Schritt ist eine Nachricht an [OE8YML](https://t.me/oe8yml) für die Zugangsdaten unserer Karte; für die Abdeckungskarte brauchst du gar keine. Aufbau in ein bis zwei Stunden → [Observer einrichten](/observer)
+Erster Schritt ist eine Nachricht an [OE8YML](https://t.me/oe8yml) für die Zugangsdaten unserer Karte. Aufbau in ein bis zwei Stunden → [Observer einrichten](/observer)
+
+## Abdeckung messen
+
+Mit [CoreDrive RX](/coredrive) misst du auf dem Handy, wo du welchen Repeater hörst. Alle Messpunkte landen auf unserer [Abdeckungskarte](https://map.carinthiamesh.com/#/rx-coverage). Dafür brauchst du keinen Observer und keine Freischaltung.
 
 ## Am Wiki mitschreiben
 

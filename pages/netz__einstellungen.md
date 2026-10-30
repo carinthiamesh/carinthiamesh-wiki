@@ -107,17 +107,43 @@ Umgekehrt gilt: **Ein zu enger Scope macht dich unerreichbar.** Wer nur `at-ktn-
 Auf **Repeatern**, **Room Servern** und **Observern** alle diese Regionen auf *Flood Allowed*:
 
 ```
-region allowf at
-region allowf at-ktn
+region allowf *
+region put at
+region put at-ktn
+region put at-sued
+region put europe
+region put at-ktn-<bezirk>
 region save
 ```
 
-Freigeschaltet gehören `*`, `at`, `at-ktn`, `at-ktn-<bezirk>` und `at-sued` → [Kein Empfang?](/empfang)
+Freigeschaltet gehören `*`, `at`, `at-ktn`, `at-ktn-<bezirk>`, `at-sued` und `europe` → [Kein Empfang?](/empfang)
+
+- Ab Firmware **v1.15.0** legt `region put` die Region gleich mit *Flood Allowed* an.
+- Auf **älterer Firmware** nach jedem `region put <name>` zusätzlich `region allowf <name>`. Ohne vorheriges `put` greift `allowf` ins Leere, weil die Region noch nicht existiert.
+- `<bezirk>` ersetzt du durch deinen eigenen Bezirk, das Kfz-Kürzel: K, KL, VI, VL, FE, HE, SV, SP, VK oder WO. Die volle Liste steht im → [Repeater Setup Guide](/repeater-setup)
 
 In der App heißt derselbe Punkt **Manage Regions**, die Einstellung dort ist *Flood Allowed*.
 
 > **`region save` nicht vergessen.** Ohne Speichern gilt die Freischaltung nur bis zum nächsten Neustart. Ein Repeater, dem nach einem Stromausfall die Regionen fehlen, läuft weiter, sendet weiter Adverts und **leitet trotzdem nichts mehr weiter**. Auf der Karte sieht das aus wie ein gesunder Knoten, im Netz fehlt er.
 {.is-warning}
+
+### Was `*` bedeutet
+
+Problem: `*` sieht aus wie ein Platzhalter für „alle Regionen". Das ist es nicht.
+
+`*` ist die **Null-Region**: Sie steht für Pakete **ohne Scope**. Der Entwickler schreibt selbst, sie hätte besser „Null-Region" heißen sollen ([Quelle](https://blog.meshcore.io/2026/01/20/region-filtering)).
+
+```
+region allowf *     Pakete ohne Scope werden weitergeleitet
+region denyf *      Pakete ohne Scope werden verworfen
+```
+
+Mit Paketen **mit** Scope hat `*` nichts zu tun. Ein Paket mit einem Scope, den der Repeater nicht freigeschaltet hat, wird **immer** verworfen, egal wie `*` steht (Regel seit Firmware v1.10.0).
+
+> **Einschränkung:** Repeater mit Firmware **vor v1.10** filtern gar nicht. Über sie sickern Pakete mit Scope auch in andere Gebiete durch.
+{.is-warning}
+
+`region denyf *` ist im CarinthiaMesh derzeit **nicht gewünscht**. Zur Info: Als mildere Variante gibt es `set flood.max.unscoped <n>`, das nur Pakete ohne Scope auf `n` Hops begrenzt.
 
 ### Woran man ein Regionsproblem erkennt
 
@@ -129,8 +155,18 @@ An der Stille – und daran, dass sie nicht zur Empfangslage passt:
 
 **Handgeräte sind davon nicht betroffen.** Companions leiten ohnehin nicht weiter → [Rollen](/rollen). Die Regionsprüfung machen nur Repeater.
 
-> **Offene Frage:** Ob die Namen eine echte Baumstruktur bilden – ob also `at-ktn` automatisch unter `at` hängt oder beide getrennt freigeschaltet werden müssen – ist bei uns nicht abschließend geklärt. Deshalb die Empfehlung, alle genannten Scopes einzeln freizuschalten, statt sich auf Vererbung zu verlassen. Wer es sicher weiß: bitte [ergänzen](/mitmachen).
-{.is-info}
+### Bilden die Namen eine Baumstruktur?
+
+Nein. Der Name allein erzeugt keine Hierarchie. Der Bindestrich in `at-ktn` hat für die Firmware keine Bedeutung: `at-ktn` hängt nicht automatisch unter `at`.
+
+Am Paket hängt nur ein **Hash des exakten Namens**. Ein Repeater kann nur Scopes zuordnen, deren Namen er selbst kennt. Ein Paket mit Scope `at-ktn` leitet ein Repeater, der nur `at` kennt, **nicht** weiter.
+
+Eine Baumstruktur gibt es nur, wenn man sie ausdrücklich anlegt (`region put <name> <parent>` oder `region def`). Für uns ist das nicht nötig → [Repeater Setup Guide](/repeater-setup)
+
+**Fazit:** Jeden Scope einzeln anlegen, wie im Snippet oben. Die bisherige Empfehlung bleibt richtig, die Begründung ist jetzt geklärt.
+
+> **Namen müssen exakt stimmen:** nur Kleinbuchstaben, Ziffern und Bindestrich. `at-ktn` und `at_ktn` sind zwei völlig verschiedene Regionen. Quelle: [CLI-Befehle, Region Management](https://docs.meshcore.io/cli_commands/)
+{.is-warning}
 
 
 ## Warum SF8 - und was für SF7 spräche

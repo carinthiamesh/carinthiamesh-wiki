@@ -38,6 +38,44 @@
     "file": "pages/companions.md"
   },
   {
+    "id": 34,
+    "path": "coredrive",
+    "title": "CoreDrive RX",
+    "description": "Misst am Handy, wo du das Netz wirklich empfängst, und trägt es auf die gemeinsame Abdeckungskarte ein. Warum, wie es funktioniert und was du dafür brauchst.",
+    "tags": [
+      "netz",
+      "abdeckung",
+      "companions",
+      "werkzeuge"
+    ],
+    "file": "pages/coredrive.md"
+  },
+  {
+    "id": 35,
+    "path": "coredrive-auswertung",
+    "title": "Was die Empfangskarte zeigt",
+    "description": "Auswertung der CoreDrive-RX-Karte: wo gemessen wurde, wo das Netz dünn ist, welche Orte noch leer sind und wohin man als Nächstes fahren sollte.",
+    "tags": [
+      "netz",
+      "messen",
+      "coredrive"
+    ],
+    "file": "pages/coredrive-auswertung.md"
+  },
+  {
+    "id": 36,
+    "path": "coredrive-ping",
+    "title": "Wozu der Ping",
+    "description": "Was der Uplink-Ping von CoreDrive RX misst, warum das mehr ist als ein Empfangsbericht, was sich daraus ableiten ließe und was er an Sendezeit kostet.",
+    "tags": [
+      "netz",
+      "abdeckung",
+      "messen",
+      "coredrive"
+    ],
+    "file": "pages/coredrive-ping.md"
+  },
+  {
     "id": 29,
     "path": "diy",
     "title": "DIY",
@@ -409,5 +447,18 @@
       "wardriving"
     ],
     "file": "pages/wardriving.md"
+  },
+  {
+    "id": 37,
+    "path": "wismesh-tag",
+    "title": "RAK WisMesh Tag mit MeshCore",
+    "description": "Tag haengt im Bootloader oder laesst sich nicht koppeln: Firmware aufspielen, Bootloader 0.4.4, Bluetooth-Kopplung reparieren, Fehlersuche.",
+    "tags": [
+      "hardware",
+      "fehlersuche",
+      "flashen",
+      "rak"
+    ],
+    "file": "pages/wismesh-tag.md"
   }
 ]
