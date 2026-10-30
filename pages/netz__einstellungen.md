@@ -168,6 +168,32 @@ Eine Baumstruktur gibt es nur, wenn man sie ausdrücklich anlegt (`region put <n
 > **Namen müssen exakt stimmen:** nur Kleinbuchstaben, Ziffern und Bindestrich. `at-ktn` und `at_ktn` sind zwei völlig verschiedene Regionen. Quelle: [CLI-Befehle, Region Management](https://docs.meshcore.io/cli_commands/)
 {.is-warning}
 
+### Und das `#` vor dem Namen?
+
+Manche Geräte zeigen eine Region als `#at`, andere als `at`. Das ist vermutlich dieselbe Region.
+
+Seit Januar 2026 ist das `#` im Regionsnamen nicht mehr nötig. Die Entwickler schreiben, dass es für die Rückwärtskompatibilität **intern vorangestellt** wird. `at` ist also intern `#at`. Ob eine Anzeige das `#` zeigt, hängt von Firmware und App ab.
+
+Bei uns heißt es einheitlich **ohne `#`**: `at`, `at-ktn`, `at-ktn-<bezirk>`. Das `#` gehört bei uns nur zu den Kanalnamen wie `#at-ktn` → [Kanäle](/kanaele).
+
+> **Nicht getestet:** Ob jemand, der selbst `#at` eintippt, dieselbe Region bekommt wie bei `at`, sagt keine Quelle ausdrücklich. Das `#` gehört auch nicht zu den erlaubten Zeichen (siehe oben). Wer es probiert hat, meldet es bitte in der Telegram-Gruppe.
+{.is-info}
+
+### Der Default-Scope: `region default`
+
+Ab Firmware **v1.15.0** gibt es auf Repeatern und Room Servern `region default <name>`. Die Region wird als Standard-Scope gesetzt, mit `region default <null>` wird er gelöscht.
+
+- Gibt es die Region noch nicht, wird sie **automatisch angelegt**, und es wird **implizit gespeichert**.
+- Der Standard-Scope gilt nur für Pakete, die der Repeater oder Room Server **selbst sendet**, also vor allem **Adverts**. Weitergeleitete Pakete fasst er nicht an.
+- Antworten auf Anfragen tragen den Scope der Anfrage.
+- Ein Scope, der an einem Gruppenkanal gesetzt ist, überstimmt den Standard.
+
+Damit tragen die Adverts deines Repeaters einen Scope und bleiben in deiner Region. Auf Companions heißt die Einstellung anders und gilt für die Nachrichten, die du sendest → [Rollen](/rollen).
+
+**Quellen** (Stand 30.10.2026):
+- [MeshCore-Blog: Region Filtering](https://blog.meshcore.io/2026/01/20/region-filtering) – Scope, `#` wird intern vorangestellt
+- [MeshCore-Blog: Default Scope](https://blog.meshcore.io/2026/04/17/default-scope) – `region default`, Auto-Anlage, v1.15.0
+- [CLI-Befehle, Region Management](https://docs.meshcore.io/cli_commands/) – Syntax von `region default` und `region put`
 
 ## Warum SF8 - und was für SF7 spräche
 
