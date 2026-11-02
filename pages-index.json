@@ -411,6 +411,18 @@
     "file": "pages/room-server.md"
   },
   {
+    "id": 38,
+    "path": "room-traffic",
+    "title": "Room-Traffic",
+    "description": "Was auf den Kärntner Room Servern los ist: Pakete nach Typ, aus Sicht der Observer, ohne Inhalte.",
+    "tags": [
+      "netz",
+      "betrieb",
+      "auswertung"
+    ],
+    "file": "pages/room-traffic.md"
+  },
+  {
     "id": 4,
     "path": "schnellstart",
     "title": "Schnellstart",
