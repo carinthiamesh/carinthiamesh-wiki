@@ -996,6 +996,9 @@ Erwarte nichts Fertiges: **Eine Idee mit Fragezeichen ist der Liste lieber als e
 
 ### Room Server
 
+> Was auf den Räumen los ist, steht unter [Room-Traffic](/room-traffic).
+{.is-info}
+
 **Fünf** in Kärnten in der Karte, Stand 21. Oktober 2026 — **vier hier; der fünfte, `AT-LV8-ADL864-Spittal R`, steht unter [ÖVSV Landesverband Kärnten (LV8)](#övsv-landesverband-kärnten-lv8)** zusammen mit den beiden LV8-Räumen, die die Karte nicht mehr führt. `OE8JMT room Server` ist wie angekündigt herausgefallen; seine Zeile bleibt stehen.
 
 | Name | Position | zuletzt gehört | Anmerkung |

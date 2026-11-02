@@ -179,6 +179,9 @@ Wenn du einen betreibst oder einen weiteren aufstellst: hier eintragen → [Repe
 
 Mehr zu den Rollen → [Rollen](/rollen)
 
+> **Wie viel auf den Kärntner Räumen los ist:** [Room-Traffic](/room-traffic) zählt die Pakete der letzten 24 Stunden, ohne Inhalte.
+{.is-info}
+
 ---
 
 <!-- navbar -->
