@@ -435,6 +435,17 @@
     "file": "pages/schnellstart.md"
   },
   {
+    "id": 39,
+    "path": "sensor-nodes",
+    "title": "Sensor-Nodes",
+    "description": "Beispiele für eigenständige MeshCore-Sensoren (Tür, Wasser, Klima, Taster) mit Simulator im Browser. Kompiliert und simuliert, noch nicht auf Hardware getestet.",
+    "tags": [
+      "sensoren",
+      "projekt"
+    ],
+    "file": "pages/sensor-nodes.md"
+  },
+  {
     "id": 23,
     "path": "sensoren",
     "title": "Sensoren am Repeater",

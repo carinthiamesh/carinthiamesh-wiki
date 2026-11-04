@@ -3,6 +3,8 @@
 > Ein Repeater steht ohnehin schon oben, hat Strom und funkt regelmäßig. Ein Sensor für ein paar Euro macht daraus zusätzlich eine Messstation — ohne zweites Gerät, ohne zweiten Standort, ohne nennenswerten Mehrverbrauch.
 {.is-info}
 
+Ein eigenständiger Sensor-Node ohne Repeater, mit Beispielen zum Nachbauen und einem Simulator: [Sensor-Nodes](/sensor-nodes).
+
 Diese Seite ist zum Mitpflegen. Wer etwas ausprobiert hat, trägt das Ergebnis ein — besonders die Dinge, die **nicht** funktioniert haben.
 
 ## Was MeshCore unterstützt
