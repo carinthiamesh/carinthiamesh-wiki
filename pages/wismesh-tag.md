@@ -108,6 +108,25 @@ Beobachtet **[geprüft]**:
 
 Einschalten ist in der RAK-Doku nicht beschrieben, ein langer Druck vorn ist naheliegend. **[offen]**
 
+### Tastendrücke in der MeshCore-Firmware
+
+Die Tabelle oben gilt für **Meshtastic** (RAK-Doku). Mit der MeshCore-Companion-Firmware passiert bei den Tastendrücken etwas anderes. Das Folgende steht im Quellcode von `companion-v1.18.0` (Datei `ui-orig/UITask.cpp`, die das Tag-Build einbindet, siehe [platformio.ini](https://github.com/meshcore-dev/MeshCore/blob/companion-v1.18.0/variants/rak_wismesh_tag/platformio.ini#L92)). **[Quellcode gelesen, nicht am Gerät geprüft, außer wo vermerkt]**
+
+Es gilt für den **Benutzertaster** (Pin 9 im Quellcode). Zwischen zwei Drücken dürfen höchstens **280 Millisekunden** liegen, sonst zählt es als einzelner Druck ([MomentaryButton.cpp](https://github.com/meshcore-dev/MeshCore/blob/companion-v1.18.0/src/helpers/ui/MomentaryButton.cpp#L3)).
+
+| Druck | Wirkung | Quelle |
+|---|---|---|
+| **Einmal kurz** | Weckt das Display und aktualisiert es. Das Tag hat kein Display, es ist also nichts zu sehen. | [`handleButtonShortPress`](https://github.com/meshcore-dev/MeshCore/blob/companion-v1.18.0/examples/companion_radio/ui-orig/UITask.cpp#L532) |
+| **Zweimal** | Sendet einen **Advert** und piept zur Bestätigung. | [`handleButtonDoublePress`](https://github.com/meshcore-dev/MeshCore/blob/companion-v1.18.0/examples/companion_radio/ui-orig/UITask.cpp#L551) |
+| **Dreimal** | Schaltet den **Buzzer** an oder aus. Der Wert wird gespeichert. Beim Einschalten piept das Tag einmal. **[vom Nutzer berichtet: funktioniert]** | [`handleButtonTriplePress`](https://github.com/meshcore-dev/MeshCore/blob/companion-v1.18.0/examples/companion_radio/ui-orig/UITask.cpp#L567) |
+| **Viermal** | Schaltet **GPS** an oder aus und piept zur Bestätigung. | [`handleButtonQuadruplePress`](https://github.com/meshcore-dev/MeshCore/blob/companion-v1.18.0/examples/companion_radio/ui-orig/UITask.cpp#L603) |
+| **Lang** | In den **ersten 8 Sekunden nach dem Start**: öffnet die Rettungskonsole (CLI/Rescue). Danach: **schaltet das Tag aus.** | [`handleButtonLongPress`](https://github.com/meshcore-dev/MeshCore/blob/companion-v1.18.0/examples/companion_radio/ui-orig/UITask.cpp#L626) |
+
+- **Wie lange „lang" ist,** habe ich im Quellcode nicht ermittelt. **[offen]**
+- **Der zweite Taster** (Pin 12 im Quellcode) ist nicht untersucht. Nach RAK-Doku ist der hintere der Reset-Taster. **[offen]**
+- **Dreimal** hat im Quellcode zwei Zweige. Für das Tag gilt der Zweig „Buzzer an/aus", weil für das Board kein Vibrationsmotor (`HAS_DRV2605`) eingetragen ist. Bei Geräten mit Vibrationsmotor wechselt der Dreifachdruck stattdessen durch vier Alarmmodi.
+- **Aus Versehen gedrückt:** Viermal drücken schaltet GPS um, und langes Drücken nach dem Start schaltet das Tag aus. Ob das in der Tasche vorkommt, ist nicht beobachtet. **[offen]**
+
 ### Ton abstellen (Buzzer)
 
 Das Tag piept von selbst, der Ton kommt vom Gerät und nicht vom Handy.
