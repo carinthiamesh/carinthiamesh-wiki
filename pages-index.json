@@ -475,7 +475,7 @@
     "id": 37,
     "path": "wismesh-tag",
     "title": "RAK WisMesh Tag mit MeshCore",
-    "description": "Tag haengt im Bootloader oder laesst sich nicht koppeln: Firmware aufspielen, Bootloader 0.4.4, Bluetooth-Kopplung reparieren, Fehlersuche.",
+    "description": "Tag haengt im DFU-Modus oder laesst sich nicht koppeln: Akku, OTAFIX-Bootloader, Erase, Firmware, Bluetooth-Kopplung, Fehlersuche. Stand 07.11.2026.",
     "tags": [
       "hardware",
       "fehlersuche",
