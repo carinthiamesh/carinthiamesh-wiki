@@ -108,6 +108,21 @@ Beobachtet **[geprüft]**:
 
 Einschalten ist in der RAK-Doku nicht beschrieben, ein langer Druck vorn ist naheliegend. **[offen]**
 
+### Ton abstellen (Buzzer)
+
+Das Tag piept von selbst, der Ton kommt vom Gerät und nicht vom Handy.
+
+1. **Den Benutzertaster dreimal kurz drücken.** Das schaltet den Buzzer aus. **[vom Nutzer berichtet: funktioniert, Firmware v1.18.0, Stand 07.11.2026]**
+2. Der Wert wird gespeichert und bleibt nach einem Neustart erhalten. **[Quellcode gelesen, nicht am Gerät geprüft]**
+3. Der gleiche Dreifach-Druck schaltet den Ton wieder ein. Dann piept das Tag zur Bestätigung einmal. Beim Ausschalten gibt es keine Bestätigung, das Tag hat kein Display. **[Quellcode gelesen, nicht am Gerät geprüft]**
+
+**Von der App aus geht es nach dem Quellcode nicht.** Im Companion von v1.18.0 gibt es keinen Befehl dafür. **[Quellcode gelesen, nicht am Gerät geprüft]**
+
+> **Nicht mit Meshtastic verwechseln.** Bei Meshtastic mutet vier- oder einmaliges Drücken (die Quellen widersprechen sich). Bei MeshCore löst **vierfaches Drücken GPS an/aus** aus, doppeltes sendet einen Advert, langes schaltet aus. Der hintere Taster ist der Reset-Taster und schaltet nichts stumm.
+{.is-warning}
+
+Welcher der beiden Taster der Benutzertaster ist, nennt der Quellcode nicht. Nach der RAK-Doku ist es der **vordere**. **[Annahme, offen]**
+
 ## Bootloader und OTAFIX
 
 > **Was der OTAFIX-Bootloader bringt, wissen wir noch nicht.** Er wird als Verbesserung beschrieben (OTA-Delta-Updates für MeshCore, bessere Wiederholungslogik bei abgebrochenen Updates). Bei einem Tag (Fall 2) lief danach alles stabil. **Das beweist nicht, dass er die Abstürze behebt.** Wir spielen ihn auf Tags ein und beobachten, ob die Ausfälle seltener werden. Erst dann sagen wir „behoben".
@@ -213,6 +228,7 @@ Das sind Empfehlungen, die wir für sinnvoll halten, **keine bewiesenen Ursachen
 >
 > - Ablauf der Kopplung auf Android
 > - Einschalten des Tags (die RAK-Doku beschreibt es nicht)
+> - Ton abstellen: welcher Taster genau, und ob der Wert nach einem Neustart bleibt
 > - Bootloader-Update per Bluetooth mit nRF Connect
 > - Akkuanzeige: ob der Lader früher aufhört oder die Messung abweicht
 > - Ob der OTAFIX-Bootloader die Ausfälle im Feld verringert
