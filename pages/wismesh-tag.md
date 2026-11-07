@@ -116,7 +116,7 @@ Es gilt für den **Benutzertaster** (Pin 9 im Quellcode). Zwischen zwei Drücken
 
 | Druck | Wirkung | Quelle |
 |---|---|---|
-| **Einmal kurz** | Weckt das Display und aktualisiert es. Das Tag hat kein Display, es ist also nichts zu sehen. | [`handleButtonShortPress`](https://github.com/meshcore-dev/MeshCore/blob/companion-v1.18.0/examples/companion_radio/ui-orig/UITask.cpp#L532) |
+| **Einmal kurz** | Keine Wirkung beim Tag. Der Code betrifft nur ein Display, das das Tag nicht hat. | [`handleButtonShortPress`](https://github.com/meshcore-dev/MeshCore/blob/companion-v1.18.0/examples/companion_radio/ui-orig/UITask.cpp#L532) |
 | **Zweimal** | Sendet einen **Advert** und piept zur Bestätigung. | [`handleButtonDoublePress`](https://github.com/meshcore-dev/MeshCore/blob/companion-v1.18.0/examples/companion_radio/ui-orig/UITask.cpp#L551) |
 | **Dreimal** | Schaltet den **Buzzer** an oder aus. Der Wert wird gespeichert. Beim Einschalten piept das Tag einmal. **[vom Nutzer berichtet: funktioniert]** | [`handleButtonTriplePress`](https://github.com/meshcore-dev/MeshCore/blob/companion-v1.18.0/examples/companion_radio/ui-orig/UITask.cpp#L567) |
 | **Viermal** | Schaltet **GPS** an oder aus und piept zur Bestätigung. | [`handleButtonQuadruplePress`](https://github.com/meshcore-dev/MeshCore/blob/companion-v1.18.0/examples/companion_radio/ui-orig/UITask.cpp#L603) |
