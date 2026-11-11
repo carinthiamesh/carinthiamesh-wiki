@@ -41,7 +41,10 @@ Ein Repeater sieht von einem Kanalpaket nur den Kopf: Routentyp, Pfad, einen **1
 | Pfad | wird vom Absender bestimmt, siehe oben |
 | Scope | Der Transport-Code ist ein 16-Bit-Wert, abgeleitet vom Regionsnamen. Wer den Namen kennt, kann ihn berechnen. Das ist eine Ableitung aus Drittquellen, von den Entwicklern nicht bestätigt |
 
-Ein Scope sortiert, er schützt nicht. Wirksam sind nur Maßnahmen, die **Menge, Weite und Form** der Floods begrenzen. Und ein Vorgehen gegen den Absender selbst, außerhalb des Mesh.
+Ein Scope sortiert, er schützt nicht. Wirksam sind nur Maßnahmen, die **Menge, Weite und Form** der Floods begrenzen. Den Absender selbst erreicht man nur, wenn man ihn findet und anspricht.
+
+> **Wer sich an Sendeleistung und Duty Cycle hält, handelt innerhalb der Regeln.** Eine Flut aus lauter erlaubten Aussendungen ist deshalb kein Fall für eine Behörde, sondern eine technische Aufgabe: Das Netz muss sie aushalten.
+{.is-info}
 
 ---
 
@@ -61,7 +64,6 @@ Firmware-Angaben nach [CLI-Befehle](https://docs.meshcore.io/cli_commands) und [
 | Privater Kanal | — | — | schützt Gespräche vor fremden Schreibern | Floods bleiben möglich | nicht gegen die Flut |
 | Filter in der App | Spam-Filter im Client | App | versteckt Nachrichten | spart keine Sendezeit | nur zur Beruhigung |
 | Absender finden | Pegel an den Observern | — | grenzt den Standort ein | Aufwand | **ja, parallel** |
-| Zuständige Stelle | Fernmeldebehörde | — | die einzige Maßnahme, die den Absender trifft | Verfahren dauert | **ja, vorbereiten** |
 | Protokolländerung | [Issue 3278](https://github.com/meshcore-dev/MeshCore/issues/3278) (Flood-Budget), [Issue 3109](https://github.com/meshcore-dev/MeshCore/issues/3109) (signierte Public-Nachrichten) | offen | langfristig | liegt nicht bei uns | Daten beisteuern |
 
 ---
@@ -82,7 +84,7 @@ Wenn einzelne Betreiber allein etwas einstellen, bringt das wenig: Die Flut läu
 
 ### Phase 0 — Sofort
 
-- [ ] Beleg sichern: Zeiten, Kanäle, Pakete als Zählung, keine Inhalte. Weitergabe nur an Behörde und Entwickler.
+- [ ] Beleg sichern: Zeiten, Kanäle, Pakete als Zählung, keine Inhalte. Weitergabe nur an die Betreiber und an die Entwickler.
 - [ ] Betreiber informieren: Was zu sehen ist, dass die Pfade nicht echt sind, dass vorerst nichts umgestellt werden muss.
 - [ ] Bei den Betreibern nachfragen, ob jemand an dem Abend einen Test mit mehreren Geräten gefahren hat. Das schließt einen ungewollten Dauertest aus. Die Namen der Geräte sind dafür kein Hinweis.
 - [ ] Firmware aller Repeater erfassen. Die Karte liefert keine Versionsnummer, deshalb Abfrage bei den Betreibern oder einzeln per Owner-Info (erzeugt Airtime, nicht während einer Flut).
@@ -116,7 +118,7 @@ set flood.max 24                # später 16, siehe Phase 2
 ### Phase 4 — Die Quelle
 
 - [ ] Standort eingrenzen: Je Observer zählen Pegel und frühester Empfang. Pakete, die ein Observer mit 0 Hops hört, kommen aus seiner unmittelbaren Reichweite. Sinnvoll erst mit drei Observern in verschiedener Richtung, danach Peilung.
-- [ ] Fernmeldebehörde informieren, mit dem Beleg aus Phase 0, Frequenz, Zeitraum und Wirkung. Vorher die Rechtslage auf [Recht](/recht) prüfen und im Zweifel die Rechtsstelle des ÖVSV fragen.
+- [ ] Wird der Absender gefunden: ansprechen, nicht anprangern. Hält er Sendeleistung und Duty Cycle ein, bleibt es bei der technischen Abwehr. Eine Behörde kommt nur ins Spiel, wenn sich zeigt, dass Grenzwerte überschritten werden. Davon ist nicht auszugehen.
 - [ ] Daten und Befund an die Issues 3278 und 3109 melden, ohne Namen und Positionen von Betreibern.
 
 ### Phase 5 — Dokumentation
@@ -133,7 +135,7 @@ set flood.max 24                # später 16, siehe Phase 2
 - Ob `loop.detect` und `flood.max.unscoped` auf allen gängigen Boards (nRF52, ESP32) ab diesen Versionen laufen.
 - Ob der Absender wirklich Pfade fälscht oder aus großer Entfernung über Relais auftritt. Die Zahlen sprechen für Fälschung, beweisen es nicht.
 - Ob `region denyf *` Pakete mit Code 0 durchlässt.
-- Rechtslage und Zuständigkeit bei absichtlicher Flut auf 869 MHz.
+- Ob es bei eingehaltenen Sendegrenzen überhaupt eine rechtliche Handhabe gibt. Wir gehen davon aus: nein.
 - Die Ableitung des Transport-Codes aus dem Regionsnamen (Drittquelle).
 
 ---
