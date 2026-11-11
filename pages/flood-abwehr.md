@@ -44,6 +44,8 @@ Ein Repeater sieht von einem Kanalpaket nur den Kopf: Routentyp, Pfad, einen **1
 Ein Scope sortiert, er schützt nicht. Wirksam sind nur Maßnahmen, die **Menge, Weite und Form** der Floods begrenzen. Den Absender selbst erreicht man nur, wenn man ihn findet und anspricht.
 
 > **Wer sich an Sendeleistung und Duty Cycle hält, handelt innerhalb der Regeln.** Eine Flut aus lauter erlaubten Aussendungen ist deshalb kein Fall für eine Behörde, sondern eine technische Aufgabe: Das Netz muss sie aushalten.
+>
+> **Hier spricht die Rechnung dafür, dass es so war:** Der Absender kam in der Spitzenstunde auf rund 200 Pakete. Bei etwa einer Sekunde Sendezeit je Paket sind das rund 200 s je Stunde, also **etwa 5,6 %** und damit unter den 10 % des Bandes. Die Spitze von 19 Nachrichten je Minute zählt dafür nicht, weil der Duty Cycle über die Stunde gemittelt wird. Ob es ein oder mehrere Geräte waren, wissen wir nicht, die Rechnung gilt für ein einzelnes Gerät. Gemessen haben wir die Sendeleistung nicht.
 {.is-info}
 
 ---
@@ -135,6 +137,7 @@ set flood.max 24                # später 16, siehe Phase 2
 - Ob `loop.detect` und `flood.max.unscoped` auf allen gängigen Boards (nRF52, ESP32) ab diesen Versionen laufen.
 - Ob der Absender wirklich Pfade fälscht oder aus großer Entfernung über Relais auftritt. Die Zahlen sprechen für Fälschung, beweisen es nicht.
 - Ob `region denyf *` Pakete mit Code 0 durchlässt.
+- Ob der Absender Sendeleistung und Duty Cycle einhält. Die Rechnung (rund 5,6 % in der Spitzenstunde) spricht dafür, die Leistung kennen wir nicht.
 - Ob es bei eingehaltenen Sendegrenzen überhaupt eine rechtliche Handhabe gibt. Wir gehen davon aus: nein.
 - Die Ableitung des Transport-Codes aus dem Regionsnamen (Drittquelle).
 
