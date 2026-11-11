@@ -65,6 +65,7 @@ Firmware-Angaben nach [CLI-Befehle](https://docs.meshcore.io/cli_commands) und [
 | Einstieg sperren | `block.entry`, `block.channel` | nur MeshOS-Firmware | stoppt Kanalverkehr über einen bestimmten ersten Hop | bei gefälschten Pfaden wirkungslos, 1-Byte-ID | nein |
 | Privater Kanal | — | — | schützt Gespräche vor fremden Schreibern | Floods bleiben möglich | nicht gegen die Flut |
 | Filter in der App | Spam-Filter im Client | App | versteckt Nachrichten | spart keine Sendezeit | nur zur Beruhigung |
+| Weiterleitung am Einstieg abschalten | `set repeat off` (zurück: `set repeat on`) | Firmware nicht angegeben | Die Repeater, die den Absender direkt hören, geben nichts mehr weiter. Die Flut kommt nicht ins Netz | Dort fällt auch der echte Verkehr aus. Der Absender kann den Standort wechseln. Ob die Einstellung einen Neustart überlebt, steht nicht in der Dokumentation | **letztes Mittel**, zeitlich begrenzt |
 | Absender finden | Pegel an den Observern | — | grenzt den Standort ein | Aufwand | **ja, parallel** |
 | Protokolländerung | [Issue 3278](https://github.com/meshcore-dev/MeshCore/issues/3278) (Flood-Budget), [Issue 3109](https://github.com/meshcore-dev/MeshCore/issues/3109) (signierte Public-Nachrichten) | offen | langfristig | liegt nicht bei uns | Daten beisteuern |
 
@@ -120,6 +121,7 @@ set flood.max 24                # später 16, siehe Phase 2
 ### Phase 4 — Die Quelle
 
 - [ ] Standort eingrenzen: Je Observer zählen Pegel und frühester Empfang. Pakete, die ein Observer mit 0 Hops hört, kommen aus seiner unmittelbaren Reichweite. Sinnvoll erst mit drei Observern in verschiedener Richtung, danach Peilung.
+- [ ] **Letztes Mittel:** Ist der Absender eingegrenzt und die Flut mit den Maßnahmen oben nicht beherrschbar, schalten die Betreiber der Repeater, die ihn direkt hören, die Weiterleitung vorübergehend ab (`set repeat off`). Das stoppt die Einspeisung, nimmt aber allen anderen dort den Weg ins Netz. Deshalb nur befristet, mit Absprache in der Gruppe, und mit Rückschalten (`set repeat on`), sobald die Flut vorbei ist. Hört man ihn an mehreren Stellen oder wechselt er den Standort, hilft das nicht.
 - [ ] Wird der Absender gefunden: ansprechen, nicht anprangern. Hält er Sendeleistung und Duty Cycle ein, bleibt es bei der technischen Abwehr. Eine Behörde kommt nur ins Spiel, wenn sich zeigt, dass Grenzwerte überschritten werden. Davon ist nicht auszugehen.
 - [ ] Daten und Befund an die Issues 3278 und 3109 melden, ohne Namen und Positionen von Betreibern.
 
@@ -137,6 +139,7 @@ set flood.max 24                # später 16, siehe Phase 2
 - Ob `loop.detect` und `flood.max.unscoped` auf allen gängigen Boards (nRF52, ESP32) ab diesen Versionen laufen.
 - Ob der Absender wirklich Pfade fälscht oder aus großer Entfernung über Relais auftritt. Die Zahlen sprechen für Fälschung, beweisen es nicht.
 - Ob `region denyf *` Pakete mit Code 0 durchlässt.
+- Ob `set repeat off` einen Neustart übersteht und ob der Repeater danach noch Adverts sendet. Die Dokumentation sagt dazu nichts. Vor dem Ernstfall an einem Repeater ausprobieren.
 - Ob der Absender Sendeleistung und Duty Cycle einhält. Die Rechnung (rund 5,6 % in der Spitzenstunde) spricht dafür, die Leistung kennen wir nicht.
 - Ob es bei eingehaltenen Sendegrenzen überhaupt eine rechtliche Handhabe gibt. Wir gehen davon aus: nein.
 - Die Ableitung des Transport-Codes aus dem Regionsnamen (Drittquelle).
