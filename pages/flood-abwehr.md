@@ -9,8 +9,8 @@
 
 ## Was wir gesehen haben
 
-- Seit 10.11., 18:37 UTC senden acht Geräte mit Namen nach dem Muster `AT-LV8-…` auf `Public` und vier Hashtag-Kanälen. Nach jeder Nachricht ändert sich der Emoji-Anhang im Namen: 270 verschiedene Namen aus acht Grundnamen, 848 Nachrichten.
-- **Der Name beweist nichts.** Jeder kann sich einen Namen geben. Ob die Geräte zu einer Organisation gehören, ist offen.
+- Seit 10.11., 18:37 UTC senden acht Geräte mit Namen, die wie Kärntner Geräte aussehen, auf `Public` und vier Hashtag-Kanälen. Nach jeder Nachricht ändert sich der Emoji-Anhang im Namen: 270 verschiedene Namen aus acht Grundnamen, 848 Nachrichten.
+- **Der Name sagt nichts über den Absender.** Jeder kann sich jeden Namen und jedes Namensmuster geben, auch das einer Organisation. Wer dahintersteckt, wissen wir nicht, und die Namen sind kein Anhaltspunkt.
 - Am 11.11. zwischen 16:00 und 18:00 UTC stieg die Zahl der Flood-Pakete im Netz von rund 170 auf über 320 bis 350 je Stunde. Die Spitze lag bei 19 Nachrichten je Minute.
 - Alle Pakete waren Floods **ohne Scope**, mit 2-Byte-Hashes und im Schnitt 109 Byte. Das sind bei SF8, 62,5 kHz und CR8 etwa eine Sekunde Sendezeit je Weiterleitung. Bei 200 Paketen je Stunde hat jeder Repeater im Hörbereich rechnerisch rund 5,6 % seiner Sendezeit dafür verbraucht.
 
@@ -22,9 +22,9 @@
 | Kürzester Pfad bei einem Observer | bei 200 von 471 mit 0 Hops, sonst 1 | nie unter 2 Hops, Median 4 |
 | Pakete, in deren Pfad ein Repeater zweimal steht | 0 | 149 (40 %) |
 
-Beim übrigen Kanalverkehr stehen in 13 % der Pfade Schleifen. Am 10.11. war der Absender in Funkreichweite von Observern, die ersten Hops lagen im Raum Spittal. Am 11.11. verteilen sich die ersten Hops gleichmäßig über alle LV8-Repeater, und jedes Paket kommt schon mit mindestens zwei Hops bei einem Observer an. Das passt zu **vorbelegten Pfaden**: Der Absender trägt gefälschte Hash-Bytes in das Pfadfeld ein. Dasselbe beschreibt [Issue 3278](https://github.com/meshcore-dev/MeshCore/issues/3278) im MeshCore-Repo für eine Flut in den Niederlanden. Bei uns ist das ein **Hinweis, kein Beweis**.
+Beim übrigen Kanalverkehr stehen in 13 % der Pfade Schleifen. Am 10.11. war der Absender in Funkreichweite von Observern, die ersten Hops lagen im Raum Spittal. Am 11.11. verteilen sich die ersten Hops gleichmäßig über viele Repeater in ganz Kärnten, und jedes Paket kommt schon mit mindestens zwei Hops bei einem Observer an. Das passt zu **vorbelegten Pfaden**: Der Absender trägt gefälschte Hash-Bytes in das Pfadfeld ein. Dasselbe beschreibt [Issue 3278](https://github.com/meshcore-dev/MeshCore/issues/3278) im MeshCore-Repo für eine Flut in den Niederlanden. Bei uns ist das ein **Hinweis, kein Beweis**.
 
-> **Folge:** Aus den Pfaden dieser Nachrichten lässt sich nichts über die echte Verbindung der LV8-Repeater untereinander ableiten.
+> **Folge:** Aus den Pfaden dieser Nachrichten lässt sich nichts über die echten Verbindungen der Repeater untereinander ableiten.
 {.is-info}
 
 ---
@@ -84,7 +84,7 @@ Wenn einzelne Betreiber allein etwas einstellen, bringt das wenig: Die Flut läu
 
 - [ ] Beleg sichern: Zeiten, Kanäle, Pakete als Zählung, keine Inhalte. Weitergabe nur an Behörde und Entwickler.
 - [ ] Betreiber informieren: Was zu sehen ist, dass die Pfade nicht echt sind, dass vorerst nichts umgestellt werden muss.
-- [ ] Bei LV8 nachfragen, ob die Geräte von dort stammen. Das schließt einen ungewollten Dauertest aus.
+- [ ] Bei den Betreibern nachfragen, ob jemand an dem Abend einen Test mit mehreren Geräten gefahren hat. Das schließt einen ungewollten Dauertest aus. Die Namen der Geräte sind dafür kein Hinweis.
 - [ ] Firmware aller Repeater erfassen. Die Karte liefert keine Versionsnummer, deshalb Abfrage bei den Betreibern oder einzeln per Owner-Info (erzeugt Airtime, nicht während einer Flut).
 
 ### Phase 1 — Mindestabwehr, innerhalb einer Woche
