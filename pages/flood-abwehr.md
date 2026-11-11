@@ -1,6 +1,6 @@
 # Flood-Abwehr
 
-> Am 10. und 11. November 2026 hat ein Absender mit ständig wechselnden Namen das Kärntner Netz mit Kanalnachrichten geflutet. Gegen genau diesen Absender gibt es am Repeater keine Einstellung. Was hilft, ist, Menge und Weite der Floods auf allen Repeatern zu begrenzen. Hier steht, was wir gesehen haben, was die Firmware kann und in welcher Reihenfolge wir vorgehen.
+> Am 10. und 11. November 2026 hat ein Absender mit ständig wechselnden Namen das Kärntner Netz mit Kanalnachrichten geflutet. Gegen genau diesen Absender gibt es am Repeater keine Einstellung. Was hilft, ist, Menge und Weite der Floods auf allen Repeatern zu begrenzen. Hier steht ein Vorgehen, das für jede solche Lage gilt, egal wo und von wem. Der Vorfall vom 10./11.11. dient als Beispiel: was wir gesehen haben, was die Firmware kann und in welcher Reihenfolge wir vorgehen.
 {.is-warning}
 
 **Stand 11.11.2026. Alle Zahlen sind aus den Paketen der Karte gerechnet, nicht am Funk gemessen.** Die Maßnahmen unten sind ein **Plan, noch nicht umgesetzt**. Die Firmware-Angaben stammen aus der Dokumentation der Entwickler und sind bei uns noch nicht getestet.
@@ -22,7 +22,7 @@
 | Kürzester Pfad bei einem Observer | bei 200 von 471 mit 0 Hops, sonst 1 | nie unter 2 Hops, Median 4 |
 | Pakete, in deren Pfad ein Repeater zweimal steht | 0 | 149 (40 %) |
 
-Beim übrigen Kanalverkehr stehen in 13 % der Pfade Schleifen. Am 10.11. war der Absender in Funkreichweite von Observern, die ersten Hops lagen im Raum Spittal. Am 11.11. verteilen sich die ersten Hops gleichmäßig über viele Repeater in ganz Kärnten, und jedes Paket kommt schon mit mindestens zwei Hops bei einem Observer an. Das passt zu **vorbelegten Pfaden**: Der Absender trägt gefälschte Hash-Bytes in das Pfadfeld ein. Dasselbe beschreibt [Issue 3278](https://github.com/meshcore-dev/MeshCore/issues/3278) im MeshCore-Repo für eine Flut in den Niederlanden. Bei uns ist das ein **Hinweis, kein Beweis**.
+Beim übrigen Kanalverkehr stehen in 13 % der Pfade Schleifen. Am 10.11. hörten Observer viele Pakete mit 0 oder 1 Hops, der Absender war also in Funkreichweite. Am 11.11. verteilen sich die ersten Hops gleichmäßig über viele Repeater in ganz Kärnten, und jedes Paket kommt schon mit mindestens zwei Hops bei einem Observer an. Das passt zu **vorbelegten Pfaden**: Der Absender trägt gefälschte Hash-Bytes in das Pfadfeld ein. Dasselbe beschreibt [Issue 3278](https://github.com/meshcore-dev/MeshCore/issues/3278) im MeshCore-Repo für eine Flut in den Niederlanden. Bei uns ist das ein **Hinweis, kein Beweis**.
 
 > **Folge:** Aus den Pfaden dieser Nachrichten lässt sich nichts über die echten Verbindungen der Repeater untereinander ableiten.
 {.is-info}
@@ -97,7 +97,7 @@ set dutycycle 10                # ab Firmware 1.15
 set flood.max 24                # später 16, siehe Phase 2
 ```
 
-- [ ] Zuerst Repeater mit vielen Nachbarn (Dobratsch, Klagenfurt, die Gipfel), dann der Rest. Alles am selben Tag, damit keine Lücken entstehen.
+- [ ] Zuerst Repeater mit vielen Nachbarn (Knotenpunkte und Gipfel), dann der Rest. Alles am selben Tag, damit keine Lücken entstehen.
 - [ ] Firmware unter 1.14 aktualisieren oder in einer Liste vermerken.
 - [ ] Vorher und nachher vergleichen: Flood-Pakete je Stunde und Anteil mit Schleifen. Ziel: Schleifen sinken auf nahe null, der Normalverkehr bleibt gleich.
 
@@ -115,7 +115,7 @@ set flood.max 24                # später 16, siehe Phase 2
 
 ### Phase 4 — Die Quelle
 
-- [ ] Standort eingrenzen: Je Observer zählen Pegel und frühester Empfang. Am 10.11. hörten die Observer in Spittal die Pakete mit 0 Hops. Sinnvoll erst mit drei Observern in verschiedener Richtung, danach Peilung.
+- [ ] Standort eingrenzen: Je Observer zählen Pegel und frühester Empfang. Pakete, die ein Observer mit 0 Hops hört, kommen aus seiner unmittelbaren Reichweite. Sinnvoll erst mit drei Observern in verschiedener Richtung, danach Peilung.
 - [ ] Fernmeldebehörde informieren, mit dem Beleg aus Phase 0, Frequenz, Zeitraum und Wirkung. Vorher die Rechtslage auf [Recht](/recht) prüfen und im Zweifel die Rechtsstelle des ÖVSV fragen.
 - [ ] Daten und Befund an die Issues 3278 und 3109 melden, ohne Namen und Positionen von Betreibern.
 
