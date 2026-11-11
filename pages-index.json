@@ -124,6 +124,19 @@
     "file": "pages/flashen.md"
   },
   {
+    "id": 40,
+    "path": "flood-abwehr",
+    "title": "Flood-Abwehr",
+    "description": "Ein Absender mit wechselnden Namen hat das Netz geflutet. Was ein Repeater sieht, was die Firmware kann und der Plan, Menge und Weite der Floods auf allen Repeatern zu begrenzen.",
+    "tags": [
+      "netz",
+      "betrieb",
+      "repeater",
+      "sicherheit"
+    ],
+    "file": "pages/flood-abwehr.md"
+  },
+  {
     "id": 6,
     "path": "geraete",
     "title": "Geräte",
