@@ -1,0 +1,13 @@
+Hallo, zum Repeater AT-VL-Bad-Bleiberg haben wir uns die Daten der Karte angesehen. Gerechnet bzw. beobachtet, nicht vor Ort gemessen:
+
+1) Er sendet, aber unregelmaessig: in 7 Tagen nur zu etwa 31 % erreichbar, rund 20 eigene Pakete pro Tag. Gehoert wird er in 10 bis 24 km mit SNR 4 bis 8 dB (u.a. Sappl, Gerlitzen, Goeriacher Alm).
+
+2) Die Uhr springt auf den 17.05.2024 zurueck (11.11. 18:14, 13.11. 14:27, 17.11. 18:43). Das spricht fuer Neustarts, z. B. Unterspannung oder Stromausfall. Nach unserem Kenntnisstand (nicht geprueft) ignorieren andere Geraete Adverts mit aelterem Zeitstempel. Bitte Stromversorgung/Akku pruefen und nach jedem Neustart die Uhr per App setzen.
+
+3) Gelaende: Das Tal hat in fast jeder Richtung 15 bis 30 Grad Horizont, offen sind nur Ost und West. Laut Hoehenmodell waere damit keine der Strecken frei, gehoert wird er aber trotzdem. Entweder sitzt die Antenne hoeher als die gemeldete Position (46.6285 / 13.6636, 979 m), oder die Koordinate stimmt nicht. Bitte im Geraet mit get lat / get lon pruefen und Hoehe der Antenne ueber Grund sowie ein Foto mitteilen.
+
+4) Region: Der Repeater meldet at, at-ktn, at-ktn-vl und at-sued, transportiert wurde in den Daten aber nur #at, #at-ktn und #at-sued. Falls das Handy einen anderen Scope nutzt, bitte vergleichen.
+
+5) Antenne: Da Nachbarn schon mit 5 bis 8 dB ankommen, ist mehr Gewinn eher nicht der Hebel. Mehr Hoehe oder eine Richtantenne nach Ost/West wuerde eher helfen.
+
+Falls das Geraet stats-core kennt: Uptime und Akkuspannung bitte schicken.
