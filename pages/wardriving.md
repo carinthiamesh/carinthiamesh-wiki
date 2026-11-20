@@ -194,11 +194,9 @@ Und genau diese Frage ist die richtige, wenn ein Standort gesucht wird:
 
 > **Ein neuer Repeater nützt nur, wenn er selbst das bestehende Netz erreicht.** Er muss ja irgendwo anhängen — ein Repeater, den niemand hört, versorgt niemanden.
 
-In Hermagor steht kein Repeater. Fährt man dort mit der App herum, sieht man, an welchen Stellen man **trotzdem noch einen bestehenden** hört — etwa von einer Kuppe aus die Göriacher Alm. Das sind die Kandidaten: dort gibt es Anschluss ans Netz *und* Sicht ins Tal darunter. Wo nichts antwortet, kann man bauen was man will, es hängt an nichts.
-
 [`!sicht`](/meshbot#funkstrecken-prüfen-sicht) rechnet dasselbe aus dem Höhenmodell — aber auf dem nackten Boden, ohne Wald und Häuser. Die App misst es stattdessen. Am besten beides: rechnen, welche Kuppen überhaupt in Frage kommen, dann hinfahren und nachmessen.
 
-**Wo das gerade gebraucht wird:** In Feldkirchen und Hermagor steht kein einziger Repeater → [Lückenliste](/repeater#lücken)
+**Wo noch keiner steht:** Die [Lückenliste](/repeater#lücken) zeigt es.
 
 ## Zum Nachlesen und Anschauen
 
