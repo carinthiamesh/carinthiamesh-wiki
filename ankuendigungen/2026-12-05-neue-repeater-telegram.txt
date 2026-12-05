@@ -1,0 +1,18 @@
+Neue Repeater in Kärnten seit 14. November (Stand 05.12.)
+
+AT-VL-VELDEN (seit 14.11.)
+AT-K-Klagenfurt-H2O-R01 (seit 18.11.)
+AT-K-OBSERVER-HDK (seit 20.11.)
+AT-KL-Ferlach-Observer- (seit 22.11.)
+AT-SP-Zandlach (seit 03.12.)
+AT-KL-Maria Rain (seit 04.12.)
+AT-WO-BRANDLALM_V2-HDK (seit 04.12.)
+AT-VI Ziegelei Repater (seit 04.12.)
+
+Willkommen im Netz!
+
+Eine Bitte an den Betreiber des Ziegelei-Repeaters: Nach AT-VI fehlt der Bindestrich, damit fällt er aus den Auswertungen. Das behebt es:
+set name AT-VI-Ziegelei
+
+Die ganze Liste:
+https://wiki.carinthiamesh.com/repeater
