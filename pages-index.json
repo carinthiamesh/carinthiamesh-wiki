@@ -130,8 +130,8 @@
     "description": "Ein Absender mit wechselnden Namen hat das Netz geflutet. Was ein Repeater sieht, was die Firmware kann und der Plan, Menge und Weite der Floods auf allen Repeatern zu begrenzen.",
     "tags": [
       "netz",
-      "betrieb",
       "repeater",
+      "betrieb",
       "sicherheit"
     ],
     "file": "pages/flood-abwehr.md"
