@@ -96,10 +96,73 @@ Im Betrieb ist das Web-UI direkt unter der IP-Adresse des Observers auf Port `80
    - **Node & Identität:** Observer-Name, IATA-Code, **PWM-Status-LED** (Modus: `Sanftes Ausblenden` / `Kurzes Blinken` / `Aus` sowie Helligkeitsregler `10–255`), Ed25519 Public Key kopieren oder Keypair neu generieren.
    - **Display (OLED, nur Boards mit Display: Heltec V3/V4, LilyGO T3-S3):** Auswahl aus 11 Screensavern (`dotwave` (Default), `terrain`, `torus`, `plasma`, `eyes`, `matrix`, `life`, `stars`, `warp`-Hyperspace, `radar`, `bounce`) oder `off` (Display aus), Animations-Geschwindigkeit (`0.25x` bis `1.5x`, Default `0.5x`), Idle-Timeout bis zum Screensaver (Default `60 s`), Helligkeit, Auto-Rotate, 180°-Flip und eine **Live-128×64-Canvas-Vorschau**. Änderungen werden beim Speichern sofort live übernommen.
    - **Multi-MQTT-Broker (einklappbar):** Bis zu 4 Broker gleichzeitig als übersichtliche, standardmäßig eingeklappte Accordions. Pro Broker konfigurierbar: `Transport` (`TCP` / `WebSockets`), `WebSocket-Pfad`, `Keepalive`, `TLS verwenden` (`use_tls`), `TLS-Zertifikat prüfen` (`verify_tls` gegen das eingebaute ESP-IDF Root-CA-Bundle für externe Broker wie `mqtt.carinthiamesh.com:443` oder `abydos.hu:8883`), optionaler **Broker IATA Code** (überschreibt `{IATA}` in Status- und Packets-Topics pro Broker) sowie getrennte Schalter für `Packets`, `Status` und `Health`.
-   - **CoreScope Repeater-Picker:** Lädt alle Repeater von `map.carinthiamesh.com` automatisch paginiert nach (`role=repeater`) und bietet eine Live-Suche nach **Name oder Public Key** (inkl. 250 ms Debounce). Pro Repeater lassen sich optional ein Admin-Passwort (leer = Gastmodus) und ein fester **2-Byte-Hop-Pfad** (z. B. `F5EB, 5F46`) hinterlegen.
+   - **CoreScope Repeater-Picker:** Lädt alle Repeater von `map.carinthiamesh.com` automatisch paginiert nach (`role=repeater`) und bietet eine Live-Suche nach **Name oder Public Key** (inkl. 250 ms Debounce). Pro Repeater lassen sich optional ein Admin-Passwort (leer = Gastmodus) und ein fester **2-Byte-Hop-Pfad** (z. B. `F5EB, 5F46`) hinterlegen. Anleitung → [Repeater für Health-Checks eintragen](#repeater-für-health-checks-eintragen).
    - **Firmware-Update (OTA, ab v1.1.0):** Nach Updates suchen und online installieren, `.ota`-Datei hochladen, OTA-Passwort setzen. Details: [Observer per WLAN aktualisieren](/carinthiamesh-observer/ota).
    - **Backup & Systemsteuerung:** Vollständiger Export (`GET /api/config/export`, automatisch benannt als `<Name>_YYYY-MM-DD_HH-MM.json`) und atomarer Import (`POST /api/config/import`) der kompletten `config.json` inkl. Ed25519-Keypair sowie Buttons zum **Neu starten** (`POST /api/reboot`) und **Ausschalten** in den Deep-Sleep (`POST /api/shutdown`).
 3. **Live-Logs:** Laufender Ringpuffer mit Filter nach `SYS`, `RX`, `HEALTH` und `MQTT` sowie Pause-Funktion.
+
+---
+
+## Repeater für Health-Checks eintragen
+
+Der Observer fragt die eingetragenen Repeater **stündlich** ab: Akku, Uptime, Noise Floor, Telemetrie und Owner-Info. Die Ergebnisse landen im Health-Dashboard auf [map.carinthiamesh.com](https://map.carinthiamesh.com). Damit das klappt, braucht er für jeden Repeater einen Weg, auf dem Anfrage **und** Antwort durchkommen.
+
+### Schritt für Schritt
+
+1. Web-UI des Observers öffnen (`http://<IP-des-Observers>`) → Reiter **Konfiguration** → Abschnitt **„Repeater (Health-Check Liste)“**.
+2. **„Aus CoreScope laden“** klicken. Das lädt alle Repeater von der Karte. Internet braucht dafür nur dein Browser, nicht der Observer.
+3. Ins Suchfeld Namen oder Anfang des Public Keys tippen und beim richtigen Treffer **„+ Übernehmen“** klicken. Name und Public Key sind dann ausgefüllt.
+4. In der neuen Zeile:
+   - **Admin-Passwort:** leer lassen = Anmeldung als Gast. Das reicht für alle Werte, solange der Repeater Gäste ohne Passwort zulässt. Hat der Betreiber ein Gast- oder Admin-Passwort gesetzt, muss es hier stehen.
+   - **Fixer Pfad:** leer, wenn dein Observer den Repeater direkt hört. Sonst die Repeater dazwischen, siehe [Den richtigen Pfad finden](#den-richtigen-pfad-finden).
+5. Ganz unten **„Speichern“**.
+6. Testen: Reiter **Status** → „Repeater Health-Status“ → beim Repeater einzeln abfragen oder **„Alle jetzt abfragen“**. Den Verlauf zeigt **Live-Logs** → Filter `HEALTH`.
+
+Ohne CoreScope geht es mit **„+ Repeater manuell hinzufügen“** (Name und 64-stelliger Public Key). Das Häkchen links in der Zeile **pausiert** einen Repeater, ohne ihn zu löschen.
+
+### Den richtigen Pfad finden
+
+**Ein Hop ist ein Repeater auf dem Weg**, geschrieben als die **ersten 4 Zeichen seines Public Keys**. Der Pfad zählt vom Observer aus nach außen, mit Komma getrennt, ohne den Ziel-Repeater selbst. Beispiel: `5A28, CD52` heißt „zuerst über den Repeater mit Key `5A28…`, dann über `CD52…`, dann zum Ziel“.
+
+So kommst du zum Pfad:
+
+1. **Wen hört dein Observer direkt?** Die Karte zeichnet auf, wer wen gehört hat. Die Liste für einen Knoten gibt es im Browser unter
+   `https://map.carinthiamesh.com/api/nodes/<Public Key>/neighbors`
+   (für deinen Observer seinen Public Key einsetzen; `count` = wie oft gehört, `avg_snr` = Signalqualität). Diese Repeater trägst du **ohne Pfad** ein.
+2. **Für weiter entfernte Repeater** einen dieser Nachbarn suchen, der das Ziel gut hört: dieselbe Abfrage mit dem Key des Nachbarn. Taucht das Ziel dort oft und mit aktuellem Datum auf, ist der Nachbar dein erster Hop.
+3. Reicht ein Hop nicht, wiederholst du das vom Nachbarn aus. **Mehr als 2–3 Hops werden unzuverlässig:** Jede Funkstrecke muss in beide Richtungen halten, und die Antwortzeit steigt auf 5–7 s.
+4. Alle Zwischen-Repeater sollten **2-Byte-Pfade** können (bei neuerer Firmware Standard). Repeater mit 1-Byte-Pfadkennung haben im Test weder als Ziel noch als Hop zuverlässig geantwortet.
+
+Kommt eine Antwort über Umwege zurück (`FLOOD`), merkt sich der Observer diesen Rückweg für die laufende Sitzung selbst.
+
+### Was „keine Antwort“ bedeutet
+
+Zeigt die Tabelle einen Repeater als **offline**, heißt das nur: **Dieser Observer hat auf diesem Weg keine Antwort bekommen.** Mögliche Gründe:
+
+| Grund | Woran man es erkennt |
+|---|---|
+| **Nicht erreicht:** Funkstrecke auf dem Pfad zu schwach, oder die Antwort kommt nicht zurück | Der Repeater ist laut Karte aktiv, aber kein Hop auf deinem Pfad hört ihn oft |
+| **Passwort gesetzt:** kein Gastzugang ohne Passwort | Der Weg ist gut (der letzte Hop hört ihn oft und aktuell), trotzdem keine Antwort. Ein falsches oder fehlendes Passwort wird **nicht** abgelehnt, sondern ignoriert. Für den Observer sieht das genauso aus wie kein Funkkontakt. Den Betreiber fragen |
+| **Repeater aus** | Die Karte hat ihn seit Tagen nicht gehört |
+| **Zwischen-Repeater leitet nicht weiter** | Ältere Firmware oder 1-Byte-Pfadkennung beim Hop |
+
+> **Bitte Rücksicht aufs Band:** Für jeden Repeater ohne Antwort sendet der Observer **jede Stunde 5 Login-Versuche**, bei langen Pfaden über mehrere Repeater. Außerdem meldet er ihn ans Health-Dashboard als offline, obwohl er vielleicht einwandfrei läuft. Repeater, die dauerhaft nicht antworten, daher **pausieren** und erst wieder aktivieren, wenn der Weg oder das Passwort geklärt ist.
+{.is-warning}
+
+### Beispiel: Observer in Nötsch
+
+Ein Heltec V4 in Nötsch im Gailtal hört direkt nur den Repeater im Ort (`AT-VL-Nötsch`, Key `5A28…`) gut. Alles andere läuft über ihn, weiter Richtung Villach zusätzlich über den Dobratsch (`CD52…`) und den Gerlitzen (`457A…`). Ergebnis eines Testlaufs am 10.12.2026:
+
+| Repeater | Pfad | Ergebnis |
+|---|---|---|
+| AT-VL-Nötsch | direkt | erreicht, 1,5 s |
+| AT-VI-Dobratsch, AT-VL-9611RP, AT-VL-Oberthörl, AT-HE-Waidegg | `5A28` | erreicht, 2–7 s |
+| AT-VI-Gerlitzen, AT-VL-VELDEN, AT-SP-MilstAlm | `5A28, CD52` | erreicht, 4–6 s |
+| AT-VI-KFHQ, AT-VI-Testrepeater | `5A28, CD52, 457A` | erreicht, ~6,5 s |
+| Mehrere Repeater mit gutem Funkweg | 1–3 Hops | keine Antwort, vermutlich Passwort gesetzt |
+| Repeater mit 1-Byte-Pfadkennung | `5A28, CD52, 457A` | keine Antwort |
+
+**Fazit:** 10 von 26 Repeatern lieferten Werte. Die übrigen 16 antworteten nicht: nicht erreicht, Passwort gesetzt oder aus.
 
 ---
 
