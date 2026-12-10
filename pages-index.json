@@ -47,9 +47,9 @@
     "description": "Firmware-Updates für den CarinthiaMesh Observer ohne USB-Kabel: Online-Update oder Datei-Upload in der Web-UI, OTA-Passwort, Probebetrieb und automatischer Rollback – Schritt für Schritt mit Bildern für PC und Handy.",
     "tags": [
       "observer",
+      "anleitung",
       "firmware",
-      "ota",
-      "anleitung"
+      "ota"
     ],
     "file": "pages/carinthiamesh-observer__ota.md"
   },
