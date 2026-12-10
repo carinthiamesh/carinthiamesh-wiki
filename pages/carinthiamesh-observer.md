@@ -112,11 +112,29 @@ Der Observer fragt die eingetragenen Repeater **stündlich** ab: Akku, Uptime, N
 1. Web-UI des Observers öffnen (`http://<IP-des-Observers>`) → Reiter **Konfiguration** → Abschnitt **„Repeater (Health-Check Liste)“**.
 2. **„Aus CoreScope laden“** klicken. Das lädt alle Repeater von der Karte. Internet braucht dafür nur dein Browser, nicht der Observer.
 3. Ins Suchfeld Namen oder Anfang des Public Keys tippen und beim richtigen Treffer **„+ Übernehmen“** klicken. Name und Public Key sind dann ausgefüllt.
+
+   ![Repeater-Suche: Nach „Aus CoreScope laden“ zeigt die Suche nach „Gerlitzen“ zwei Treffer mit „+ Übernehmen“](/observer-health-picker-suche-desktop.png =800x)
+
+   ![Repeater-Suche am Handy](/observer-health-picker-suche-mobil.png =300x)
 4. In der neuen Zeile:
    - **Admin-Passwort:** leer lassen = Anmeldung als Gast. Das reicht für alle Werte, solange der Repeater Gäste ohne Passwort zulässt. Hat der Betreiber ein Gast- oder Admin-Passwort gesetzt, muss es hier stehen.
    - **Fixer Pfad:** leer, wenn dein Observer den Repeater direkt hört. Sonst die Repeater dazwischen, siehe [Den richtigen Pfad finden](#den-richtigen-pfad-finden).
+
+   ![Ausgefüllte Repeater-Zeile: AT-VI-KFHQ, Passwort leer (Gastmodus), fixer Pfad 5A28, CD52, 457A](/observer-health-repeater-zeile-desktop.png =800x)
+
+   ![Ausgefüllte Repeater-Zeile am Handy](/observer-health-repeater-zeile-mobil.png =300x)
 5. Ganz unten **„Speichern“**.
-6. Testen: Reiter **Status** → „Repeater Health-Status“ → beim Repeater einzeln abfragen oder **„Alle jetzt abfragen“**. Den Verlauf zeigt **Live-Logs** → Filter `HEALTH`.
+6. Testen: Reiter **Status** → „Repeater Health-Status“ → beim Repeater **„Fetch“** oder **„Alle jetzt abfragen“**. Erreichte Repeater zeigen Akku, Uptime, Temperatur und Antwortzeit, solche ohne Antwort stehen als **Offline** mit leeren Werten ([was das heißt](#was-keine-antwort-bedeutet)).
+
+   ![Repeater Health-Status: vier Repeater Online mit Akku, Uptime und Antwortzeit, ein Beispiel-Repeater Offline ohne Werte](/observer-health-status-tabelle-desktop.png =800x)
+
+   ![Repeater Health-Status am Handy](/observer-health-status-tabelle-mobil.png =300x)
+
+   Den Ablauf jeder Abfrage zeigt der Reiter **Live-Log** mit dem Filter **Health**: Anmeldung, Status, Telemetrie und Owner-Info, jeweils mit Versuchen und Antwortzeit.
+
+   ![Live-Log mit Filter Health: Abfrage von AT-VL-Nötsch mit Status OK, Telemetrie OK und Owner-Info](/observer-health-live-log-desktop.png =800x)
+
+   ![Live-Log mit Filter Health am Handy](/observer-health-live-log-mobil.png =300x)
 
 Ohne CoreScope geht es mit **„+ Repeater manuell hinzufügen“** (Name und 64-stelliger Public Key). Das Häkchen links in der Zeile **pausiert** einen Repeater, ohne ihn zu löschen.
 
@@ -137,7 +155,7 @@ Kommt eine Antwort über Umwege zurück (`FLOOD`), merkt sich der Observer diese
 
 ### Was „keine Antwort“ bedeutet
 
-Zeigt die Tabelle einen Repeater als **offline**, heißt das nur: **Dieser Observer hat auf diesem Weg keine Antwort bekommen.** Mögliche Gründe:
+Zeigt die Tabelle in der Web-UI des Observers einen Repeater als **Offline**, heißt das nur: **Dieser Observer hat auf diesem Weg keine Antwort bekommen.** Im Health-Dashboard auf der Karte steht so ein Repeater als **„nicht erreichbar“**, solange die Karte ihn selbst noch hört. Mögliche Gründe:
 
 | Grund | Woran man es erkennt |
 |---|---|
@@ -146,7 +164,7 @@ Zeigt die Tabelle einen Repeater als **offline**, heißt das nur: **Dieser Obser
 | **Repeater aus** | Die Karte hat ihn seit Tagen nicht gehört |
 | **Zwischen-Repeater leitet nicht weiter** | Ältere Firmware oder 1-Byte-Pfadkennung beim Hop |
 
-> **Bitte Rücksicht aufs Band:** Für jeden Repeater ohne Antwort sendet der Observer **jede Stunde 5 Login-Versuche**, bei langen Pfaden über mehrere Repeater. Außerdem meldet er ihn ans Health-Dashboard als offline, obwohl er vielleicht einwandfrei läuft. Repeater, die dauerhaft nicht antworten, daher **pausieren** und erst wieder aktivieren, wenn der Weg oder das Passwort geklärt ist.
+> **Bitte Rücksicht aufs Band:** Für jeden Repeater ohne Antwort sendet der Observer **jede Stunde 5 Login-Versuche**, bei langen Pfaden über mehrere Repeater. Im Health-Dashboard steht er dann als „nicht erreichbar“, obwohl er vielleicht einwandfrei läuft. Repeater, die dauerhaft nicht antworten, daher **pausieren** und erst wieder aktivieren, wenn der Weg oder das Passwort geklärt ist.
 {.is-warning}
 
 ### Beispiel: Observer in Nötsch
