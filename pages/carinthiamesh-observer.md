@@ -6,7 +6,7 @@
 > **Quellcode & fertige Releases:** [github.com/carinthiamesh/observer-firmware](https://github.com/carinthiamesh/observer-firmware) · Aktuelle Version: **`v1.1.0`** · *(Alternative Docker-Bridge: [observer-docker-bridge](https://github.com/carinthiamesh/observer-docker-bridge))*
 {.is-info}
 
-Während der klassische [Observer-Aufbau](/observer) aus einem Companion-Node und einer separaten Bridge (z. B. auf einem Raspberry Pi) besteht, vereint der **CarinthiaMesh Observer** alles direkt auf dem ESP32-S3: passiven LoRa-Empfang, paralleles MQTT(S)/WSS-Publishing, ein Web-UI zur Konfiguration, aktive Repeater-Health-Checks sowie ein eigenes OLED-Dashboard am Heltec V3.
+Während der klassische [Observer-Aufbau](/observer) aus einem Companion-Node und einer separaten Bridge (z. B. auf einem Raspberry Pi) besteht, vereint der **CarinthiaMesh Observer** alles direkt auf dem ESP32-S3: passiven LoRa-Empfang, paralleles MQTT(S)/WSS-Publishing, ein Web-UI zur Konfiguration, aktive Repeater-Health-Checks, Firmware-Updates per WLAN sowie ein eigenes OLED-Dashboard an den Boards mit Display (Heltec V3/V4, LilyGO T3-S3).
 
 ---
 
@@ -21,13 +21,15 @@ Während der klassische [Observer-Aufbau](/observer) aus einem Companion-Node un
 
 ## Unterstützte Hardware
 
-| Board | Environment | Display & Bedienung | Besonderheiten |
-|---|---|---|---|
-| **Heltec WiFi LoRa 32 V3** | `heltec_v3` | SSD1306 128×64 OLED + `PRG`-Taster | 6 Status-Seiten, 11 Screensaver (30 FPS), 4 Helligkeitsstufen, Akku-ADC, PWM-Status-LED (`GPIO35`), Deep-Sleep-Shutdown |
-| **Heltec WiFi LoRa 32 V4** | `heltec_v4` | SSD1306 128×64 OLED + `PRG`-Taster | Wie V3 + integrierter PA/FEM & natives USB-CDC |
-| **Heltec Wireless Stick Lite V3** | `heltec_wsl3` | Headless + `PRG`-Taster | Kompakt, Akku-ADC, PWM-Status-LED (`GPIO35`) |
-| **LilyGO T3-S3 (SX1262)** | `lilygo_t3s3` | SSD1306 128×64 OLED + `PRG`-Taster | Natives USB-CDC, OLED-Dashboard |
-| **Seeed XIAO ESP32-S3 + Wio-SX1262** | `xiao_esp32s3` | Headless (Web-UI & USB-Serial) | Extrem kompakt & stromsparend, PWM-Status-LED (`GPIO21`) |
+| Board | Environment | Display & Bedienung | Besonderheiten | Getestet | OTA-Update |
+|---|---|---|---|---|---|
+| **Heltec WiFi LoRa 32 V3** | `heltec_v3` | SSD1306 128×64 OLED + `PRG`-Taster | 6 Status-Seiten, 11 Screensaver (30 FPS), 4 Helligkeitsstufen, Akku-ADC, PWM-Status-LED (`GPIO35`), Deep-Sleep-Shutdown | ✅ | ⚠️ ungetestet |
+| **Heltec WiFi LoRa 32 V4** | `heltec_v4` | SSD1306 128×64 OLED + `PRG`-Taster | Wie V3 + integrierter PA/FEM & natives USB-CDC | ✅ | ✅ |
+| **Heltec Wireless Stick Lite V3** | `heltec_wsl3` | Headless + `PRG`-Taster (nur Aufwecken aus dem Deep-Sleep) | Kompakt, Akku-ADC, PWM-Status-LED (`GPIO35`) | ⚠️ | ⚠️ ungetestet |
+| **LilyGO T3-S3 (SX1262)** | `lilygo_t3s3` | SSD1306 128×64 OLED + `BOOT`-Taster | Natives USB-CDC, OLED-Dashboard wie V3, Status-LED (`GPIO37`) | ⚠️ | ❌ kein OTA (nur ein App-Slot) |
+| **Seeed XIAO ESP32-S3 + Wio-SX1262** | `xiao_esp32s3` | Headless (Web-UI & USB-Serial) | Extrem kompakt & stromsparend, PWM-Status-LED (`GPIO21`) | ⚠️ | ⚠️ ungetestet |
+
+✅ auf Hardware getestet · ⚠️ vorbereitet, aber ungetestet (Rückmeldungen erwünscht)
 
 ---
 
@@ -35,16 +37,19 @@ Während der klassische [Observer-Aufbau](/observer) aus einem Companion-Node un
 
 ### Option A: Fertige Komplett-Binary (empfohlen)
 
+Am einfachsten geht es im Browser mit dem **[Web-Flasher](https://map.carinthiamesh.com/flasher)** (Chrome/Edge, USB-Kabel): Board wählen, Version wählen, flashen.
+
 Auf der [GitHub-Releases-Seite](https://github.com/carinthiamesh/observer-firmware/releases) liegt pro Board eine fertige **Merged-Binary** (inkl. Bootloader, Partitionstabelle, Firmware und LittleFS-Web-UI):
 
-- `carinthiamesh-observer-heltec_v3-<version>.bin`
-- `carinthiamesh-observer-xiao_esp32s3-<version>.bin`
+- `carinthiamesh-observer-<board>-<version>.bin` für `heltec_v3`, `heltec_v4`, `heltec_wsl3`, `lilygo_t3s3` und `xiao_esp32s3`
 
 Diese Datei wird ab Flash-Offset **`0x0`** geflasht (per Web-Flasher oder `esptool`):
 
 ```bash
-esptool.py --chip esp32s3 write_flash 0x0 carinthiamesh-observer-heltec_v3-v1.0.2.bin
+esptool.py --chip esp32s3 write_flash 0x0 carinthiamesh-observer-heltec_v3-v1.1.0.bin
 ```
+
+Daneben liegt ab v1.1.0 pro Board (außer LilyGO T3-S3) eine **`.ota`-Datei**. Sie ist nur für das [Update per WLAN](/carinthiamesh-observer/ota) gedacht und **nicht** für den Web-Flasher oder `esptool`.
 
 ### Option B: Selbst bauen mit PlatformIO
 
@@ -58,7 +63,7 @@ pio run -d firmware -e xiao_esp32s3 -t upload
 pio run -d firmware -e xiao_esp32s3 -t uploadfs
 ```
 
-> **Hinweis zu `uploadfs`:** Das LittleFS-Image enthält das Web-UI (`index.html`). Ein erneutes `uploadfs` überschreibt die gespeicherte `/config.json` auf dem Gerät — vorher am besten im Web-UI ein Backup exportieren.
+> **Hinweis zu `uploadfs`:** Das LittleFS-Image enthält eine Kopie der Web-UI (`index.html`); ab v1.1.0 ist die Web-UI zusätzlich in die Firmware eingebettet und kommt mit jedem Update mit. Ein erneutes `uploadfs` überschreibt die gespeicherte `/config.json` auf dem Gerät — vorher am besten im Web-UI ein Backup exportieren.
 {.is-warning}
 
 ### Erststart über den Setup-AP
@@ -89,17 +94,18 @@ Im Betrieb ist das Web-UI direkt unter der IP-Adresse des Observers auf Port `80
 1. **Status:** Uptime, NTP-Status, WLAN-RSSI, Verbindungsstatus aller konfigurierten MQTT-Broker, LoRa Noise Floor & RX-Paketzähler, Akku/USB-Status, freier Heap sowie eine Tabelle aller konfigurierten Repeater mit aufklappbaren Detailwerten und Einzel-/Gesamt-Fetch-Buttons.
 2. **Konfiguration:**
    - **Node & Identität:** Observer-Name, IATA-Code, **PWM-Status-LED** (Modus: `Sanftes Ausblenden` / `Kurzes Blinken` / `Aus` sowie Helligkeitsregler `10–255`), Ed25519 Public Key kopieren oder Keypair neu generieren.
-   - **Display (OLED, nur Heltec V3):** Auswahl aus 11 Screensavern (inkl. `warp`-Hyperspace) + `off`, Animations-Geschwindigkeit (`0.25x` bis `1.5x`, Default `0.5x`), Idle-Timeout, Helligkeit, Auto-Rotate, 180°-Flip und eine **Live-128×64-Canvas-Vorschau**. Änderungen werden beim Speichern sofort live übernommen.
+   - **Display (OLED, nur Boards mit Display: Heltec V3/V4, LilyGO T3-S3):** Auswahl aus 11 Screensavern (`dotwave` (Default), `terrain`, `torus`, `plasma`, `eyes`, `matrix`, `life`, `stars`, `warp`-Hyperspace, `radar`, `bounce`) oder `off` (Display aus), Animations-Geschwindigkeit (`0.25x` bis `1.5x`, Default `0.5x`), Idle-Timeout bis zum Screensaver (Default `60 s`), Helligkeit, Auto-Rotate, 180°-Flip und eine **Live-128×64-Canvas-Vorschau**. Änderungen werden beim Speichern sofort live übernommen.
    - **Multi-MQTT-Broker (einklappbar):** Bis zu 4 Broker gleichzeitig als übersichtliche, standardmäßig eingeklappte Accordions. Pro Broker konfigurierbar: `Transport` (`TCP` / `WebSockets`), `WebSocket-Pfad`, `Keepalive`, `TLS verwenden` (`use_tls`), `TLS-Zertifikat prüfen` (`verify_tls` gegen das eingebaute ESP-IDF Root-CA-Bundle für externe Broker wie `mqtt.carinthiamesh.com:443` oder `abydos.hu:8883`), optionaler **Broker IATA Code** (überschreibt `{IATA}` in Status- und Packets-Topics pro Broker) sowie getrennte Schalter für `Packets`, `Status` und `Health`.
    - **CoreScope Repeater-Picker:** Lädt alle Repeater von `map.carinthiamesh.com` automatisch paginiert nach (`role=repeater`) und bietet eine Live-Suche nach **Name oder Public Key** (inkl. 250 ms Debounce). Pro Repeater lassen sich optional ein Admin-Passwort (leer = Gastmodus) und ein fester **2-Byte-Hop-Pfad** (z. B. `F5EB, 5F46`) hinterlegen.
+   - **Firmware-Update (OTA, ab v1.1.0):** Nach Updates suchen und online installieren, `.ota`-Datei hochladen, OTA-Passwort setzen. Details: [Observer per WLAN aktualisieren](/carinthiamesh-observer/ota).
    - **Backup & Systemsteuerung:** Vollständiger Export (`GET /api/config/export`, automatisch benannt als `<Name>_YYYY-MM-DD_HH-MM.json`) und atomarer Import (`POST /api/config/import`) der kompletten `config.json` inkl. Ed25519-Keypair sowie Buttons zum **Neu starten** (`POST /api/reboot`) und **Ausschalten** in den Deep-Sleep (`POST /api/shutdown`).
 3. **Live-Logs:** Laufender Ringpuffer mit Filter nach `SYS`, `RX`, `HEALTH` und `MQTT` sowie Pause-Funktion.
 
 ---
 
-## OLED-Display & Bedienung (Heltec V3)
+## OLED-Display & Bedienung (Heltec V3/V4, LilyGO T3-S3)
 
-Das 128×64-OLED läuft mit **800 kHz I²C** (auf **30 FPS** limitierter Screensaver für niedrige CPU-Last), weichen **`200 ms / 50 ms / 200 ms` Fade-Übergängen** zwischen den Seiten und zeigt im Header jeder Status-Seite die aktuelle **UTC-Zeit (`HH:MM:SS`)**.
+Beim Start zeigt das Display eine kleine Boot-Animation (3×3-Punktequadrat) mit dem jeweiligen Startschritt. Danach läuft das 128×64-OLED mit **800 kHz I²C** (auf **30 FPS** limitierter Screensaver für niedrige CPU-Last), weichen **`200 ms / 50 ms / 200 ms` Fade-Übergängen** zwischen den Seiten und zeigt im Header jeder Status-Seite die aktuelle **UTC-Zeit (`HH:MM:SS`)**.
 
 ### Status-Seiten
 
@@ -112,17 +118,29 @@ Das 128×64-OLED läuft mit **800 kHz I²C** (auf **30 FPS** limitierter Screens
 | **`5/6 HARDWARE`** | CPU-Auslastung (%), RAM-Belegung (%), Akku (%) jeweils mit Fortschrittsbalken, SoC-Temperatur (`°C`) & freier Heap |
 | **`6/6 OBSERVER`** | Node-Name & `[IATA]`, gekürzte Public-Key-ID, WLAN-RSSI, Firmware-Version |
 
-### Bedienung über den `PRG`-Taster
+### Bedienung über den `PRG`-Taster (LilyGO: `BOOT`)
 
-- **Kurz drücken:** Nächste Status-Seite (bzw. Screensaver aufwecken, ohne direkt weiterzublättern).
-- **Lang drücken (≥ 800 ms):** On-Device-Menü öffnen bzw. ausgewählten Menüpunkt ausführen:
-  - `Fetch All Now` (sofortigen Health-Check aller aktiven Repeater starten)
-  - `Saver` (11 Animationen inkl. `warp` + `off` durchschalten)
+Ein einziger Taster, zwei Arten zu drücken:
+
+| | Status-Seiten | Screensaver | Menü |
+|---|---|---|---|
+| **Kurz drücken** (< 0,7 s) | nächste Status-Seite | aufwecken (ohne weiterzublättern) | nächster Menüpunkt |
+| **Lang drücken** (≥ 0,8 s, löst schon beim Halten aus) | Menü öffnen | aufwecken und Menü öffnen | gewählten Menüpunkt ausführen |
+
+Das Menü schließt sich nach **15 s** ohne Tastendruck von selbst. Ohne Tastendruck wechselt der Observer nach dem Idle-Timeout (Default `60 s`) in den Screensaver; mit `AutoRot` blättern die Status-Seiten alle 10 s weiter.
+
+**Menüpunkte** (in dieser Reihenfolge):
+  - `Fetch All Now` (sofortigen Health-Check aller aktiven Repeater starten und direkt zur Seite `2/6 HEALTH` springen)
+  - `Saver` (Animation wechseln: `dotwave` → `terrain` → `torus` → `plasma` → `eyes` → `matrix` → `life` → `stars` → `warp` → `radar` → `bounce` → `off` → wieder von vorne; wird sofort gespeichert)
   - `AutoRot` (automatischer Seitenwechsel alle 10 s ein/aus)
   - `Flip 180` (Display um 180° drehen)
   - `Bright` (4 echte Hardware-Stufen: `Min`, `Low`, `Med`, `High` über 3-Zonen-SSD1306-Kurve mit `VCOMH`, `Pre-Charge` und `Contrast`)
   - `Reboot` (ESP32 neu starten)
-  - `Shutdown` (Deep-Sleep: blendet OLED aus, schaltet `VEXT` & SSD1306 ab, legt SX1262 schlafen und trennt WiFi/MQTT; Aufwecken jederzeit per **`PRG`**-Taste oder **`RST`**)
+  - `Shutdown` (Deep-Sleep: blendet OLED aus, schaltet `VEXT` & SSD1306 ab, legt SX1262 schlafen und trennt WiFi/MQTT; Aufwecken jederzeit per **`PRG`**-Taste (LilyGO: `BOOT`) oder **`RST`**)
+
+Alle Einstellungen aus dem Menü (`Saver`, `AutoRot`, `Flip 180`, `Bright`) werden sofort gespeichert und erscheinen auch in der Web-UI.
+
+Bei den Boards **ohne Display** (Wireless Stick Lite V3, XIAO) gibt es kein Menü; der `PRG`-Taster des Wireless Stick Lite weckt den Observer nur aus dem Deep-Sleep.
   - `Exit`
 
 ---
@@ -145,9 +163,35 @@ Für Web-Flasher, Diagnose oder automatisiertes Provisioning versteht der Observ
 
 | Befehl | Funktion |
 |---|---|
-| `CM_CFG_GET` | Gibt die aktuelle `config.json` eingerahmt von `<<<CM_CFG_START>>>` und `<<<CM_CFG_END>>>` aus |
-| `CM_CFG_SET <json>` | Merged eine komplette oder partielle JSON-Konfiguration, validiert und speichert atomar nach `/config.json` |
-| `CM_REBOOT` | Startet den ESP32 sauber neu |
-| `CM_SHUTDOWN` | Fährt den Observer sauber in den Deep-Sleep herunter (OLED, `VEXT`, SX1262, WiFi & MQTT aus; Wake per `PRG` / `RST`) |
+| `CM_CFG_GET` | Gibt die aktuelle `config.json` zwischen den Zeilen `CM_CFG_BEGIN` und `CM_CFG_END` aus |
+| `CM_CFG_SET <json>` | Merged eine komplette oder partielle JSON-Konfiguration, validiert und speichert atomar nach `/config.json`. Antwort `CM_CFG_OK` bzw. `CM_CFG_ERR <Grund>`. Ab v1.1.0 auch `ota_password` (leer = Passwort löschen) und `ota_url`, z. B. `CM_CFG_SET {"ota_password":""}` bei vergessenem OTA-Passwort |
+| `CM_REBOOT` | Startet den ESP32 sauber neu (`CM_REBOOT_OK`) |
+| `CM_SHUTDOWN` | Fährt den Observer sauber in den Deep-Sleep herunter (OLED, `VEXT`, SX1262, WiFi & MQTT aus; Wake per `PRG`/`BOOT` / `RST`) |
 | `CM_STATS` | Gibt Live-Systemmetriken (CPU-Last, SoC-Temperatur, freier Heap, AP-Modus, aktiver Screensaver) als JSON aus |
-| `CM_FETCH` | Löst sofort einen manuellen Health-Check aller aktiven Repeater aus |
+| `CM_FETCH` | Löst sofort einen manuellen Health-Check aller aktiven Repeater aus (`CM_FETCH_OK`, `CM_FETCH_BUSY` oder `CM_FETCH_NO_TARGETS`) |
+
+> Beim Öffnen des seriellen Monitors setzen viele Programme den ESP32 zurück. Ohne Reset geht es z. B. mit `pio device monitor --rts 0 --dtr 0`.
+{.is-info}
+
+---
+
+## Lokale Web-API
+
+Alle Funktionen der Web-UI sind auch per HTTP auf Port `80` erreichbar:
+
+| Methode | Pfad | Funktion |
+|---|---|---|
+| `GET` | `/api/status` | Live-Status (WLAN, MQTT, LoRa, Akku, Repeater) |
+| `GET` / `POST` | `/api/config` | Konfiguration lesen / speichern |
+| `GET` | `/api/config/export` | Komplette Konfiguration als Datei (inkl. Keypair) |
+| `POST` | `/api/config/import` | Konfiguration einspielen |
+| `GET` | `/api/logs` | Event-Log (Ringpuffer) |
+| `POST` | `/api/health/trigger` | Health-Check sofort starten |
+| `POST` | `/api/keygen` | Neues Ed25519-Keypair erzeugen |
+| `POST` | `/api/reboot` · `/api/shutdown` | Neustart · Deep-Sleep |
+| `GET` | `/api/ota/status` | OTA-Status, laufende Version, Rollback-Info (ab v1.1.0) |
+| `POST` | `/api/ota/check` · `/api/ota/install` | Nach Update suchen · Online-Update installieren |
+| `POST` | `/api/ota/upload` | `.ota`-Datei hochladen (Rohdaten) |
+| `POST` | `/api/ota/settings` | OTA-Passwort und Update-Quelle ändern |
+
+Ist ein OTA-Passwort gesetzt, verlangen `/api/ota/install`, `/api/ota/upload` und `/api/ota/settings` den Header `X-OTA-Password` (Status und Suche gehen ohne).

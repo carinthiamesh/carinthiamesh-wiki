@@ -29,7 +29,7 @@
     "id": 41,
     "path": "carinthiamesh-observer",
     "title": "CarinthiaMesh Observer",
-    "description": "Eigenständige ESP32-S3 Observer-Firmware für CarinthiaMesh (Heltec V3 & Seeed XIAO ESP32-S3): LoRa-RX, Multi-MQTT/WSS, aktive Repeater-Health-Checks, Web-UI und OLED-Dashboard.",
+    "description": "Eigenständige ESP32-S3 Observer-Firmware für CarinthiaMesh (Heltec V3/V4, Wireless Stick Lite V3, LilyGO T3-S3, Seeed XIAO ESP32-S3): LoRa-RX, Multi-MQTT/WSS, aktive Repeater-Health-Checks, Web-UI, OLED-Dashboard und Updates per WLAN.",
     "tags": [
       "hardware",
       "betrieb",
