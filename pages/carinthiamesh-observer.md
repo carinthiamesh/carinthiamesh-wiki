@@ -1,0 +1,143 @@
+# CarinthiaMesh Observer
+
+> **Eigenständige ESP32-S3 Observer-Firmware für CarinthiaMesh — ohne Raspberry Pi und ohne Docker-Bridge.** Ein einzelnes LoRa-Board meldet alle gehörten Pakete direkt per WLAN/MQTT an CoreScope und prüft zusätzlich deine Repeater aktiv per MeshCore.
+{.is-success}
+
+> **Quellcode & fertige Releases:** [github.com/carinthiamesh/observer-firmware](https://github.com/carinthiamesh/observer-firmware) · Aktuelle Version: **`v1.0.2`** · *(Alternative Docker-Bridge: [observer-docker-bridge](https://github.com/carinthiamesh/observer-docker-bridge))*
+{.is-info}
+
+Während der klassische [Observer-Aufbau](/observer) aus einem Companion-Node und einer separaten Bridge (z. B. auf einem Raspberry Pi) besteht, vereint der **CarinthiaMesh Observer** alles direkt auf dem ESP32-S3: passiven LoRa-Empfang, paralleles MQTT(S)/WSS-Publishing, ein Web-UI zur Konfiguration, aktive Repeater-Health-Checks sowie ein eigenes OLED-Dashboard am Heltec V3.
+
+---
+
+## Was der Observer macht
+
+- **Passiver LoRa-RX-Observer:** Hört dauerhaft auf den [CarinthiaMesh-Funkparametern](/netz/einstellungen) (`869.618 MHz`, `BW 62.5 kHz`, `SF 8`, `CR 4/8`) mit und schickt jedes empfangene Paket inkl. RSSI und SNR direkt an bis zu **4 parallele MQTT-Broker** (`tcp`, `tls`, `ws`, `wss`).
+- **Aktive Repeater-Health-Checks:** Fragt konfigurierte Repeater stündlich (oder manuell per Web-UI / OLED-Menü) verschlüsselt über das MeshCore-Protokoll ab (Ed25519 → X25519 ECDH, AES-128-ECB + 2-Byte HMAC-SHA256) und veröffentlicht Status (Akku in mV/%, Uptime, Noise Floor, Duty Cycle, Paketzähler), Telemetrie (CayenneLPP) und Owner-Info.
+- **Symmetrisches 2-Byte-Hop-Routing, Session-Retention & dynamische Timeouts:** Repeater-Sessions bleiben aktiv erhalten — bei einzelnen verpassten Antworten werden zuerst nur die Requests wiederholt statt ständig neu einzuloggen. Direkt nach `Login OK` sendet der Observer einmalig ein `PAYLOAD_TYPE_PATH` (`0x08`) mit dem gespiegelten Rückweg, sodass Antworten **`DIRECT`** statt `FLOOD` zurückkommen. Anfrage-Timeouts skalieren dynamisch mit Hop-Anzahl (`4,5 s + 3 s/Hop`, unbekannter Pfad `12 s`) und EMA-geglätteter RTT (`4,5 s–30 s`).
+- **Zero-Touch-Defaults:** Beim ersten Start generiert der Observer automatisch sein eigenes Ed25519-Keypair, einen eindeutigen Namen (`CM-Observer-XXXX` aus der ESP32-MAC) und vorkonfigurierte CarinthiaMesh-Defaults (`IATA: KLU`, WSS-Broker `mqtt.carinthiamesh.com:443` mit aktivierter TLS-Zertifikatsprüfung).
+
+---
+
+## Unterstützte Hardware
+
+| Board | Environment | Display & Bedienung | Besonderheiten |
+|---|---|---|---|
+| **Heltec WiFi LoRa 32 V3** | `heltec_v3` | SSD1306 128×64 OLED + `PRG`-Taster | 6 Status-Seiten, 11 Screensaver (30 FPS), 4 Helligkeitsstufen, Akku-ADC, PWM-Status-LED (`GPIO35`), Deep-Sleep-Shutdown |
+| **Heltec WiFi LoRa 32 V4** | `heltec_v4` | SSD1306 128×64 OLED + `PRG`-Taster | Wie V3 + integrierter PA/FEM & natives USB-CDC |
+| **Heltec Wireless Stick Lite V3** | `heltec_wsl3` | Headless + `PRG`-Taster | Kompakt, Akku-ADC, PWM-Status-LED (`GPIO35`) |
+| **LilyGO T3-S3 (SX1262)** | `lilygo_t3s3` | SSD1306 128×64 OLED + `PRG`-Taster | Natives USB-CDC, OLED-Dashboard |
+| **Seeed XIAO ESP32-S3 + Wio-SX1262** | `xiao_esp32s3` | Headless (Web-UI & USB-Serial) | Extrem kompakt & stromsparend, PWM-Status-LED (`GPIO21`) |
+
+---
+
+## Installation & Erstinbetriebnahme
+
+### Option A: Fertige Komplett-Binary (empfohlen)
+
+Auf der [GitHub-Releases-Seite](https://github.com/carinthiamesh/observer-firmware/releases) liegt pro Board eine fertige **Merged-Binary** (inkl. Bootloader, Partitionstabelle, Firmware und LittleFS-Web-UI):
+
+- `carinthiamesh-observer-heltec_v3-<version>.bin`
+- `carinthiamesh-observer-xiao_esp32s3-<version>.bin`
+
+Diese Datei wird ab Flash-Offset **`0x0`** geflasht (per Web-Flasher oder `esptool`):
+
+```bash
+esptool.py --chip esp32s3 write_flash 0x0 carinthiamesh-observer-heltec_v3-v1.0.2.bin
+```
+
+### Option B: Selbst bauen mit PlatformIO
+
+```bash
+# Firmware bauen & flashen (Heltec V3)
+pio run -d firmware -e heltec_v3 -t upload
+pio run -d firmware -e heltec_v3 -t uploadfs
+
+# Alternativ für Seeed XIAO ESP32-S3
+pio run -d firmware -e xiao_esp32s3 -t upload
+pio run -d firmware -e xiao_esp32s3 -t uploadfs
+```
+
+> **Hinweis zu `uploadfs`:** Das LittleFS-Image enthält das Web-UI (`index.html`). Ein erneutes `uploadfs` überschreibt die gespeicherte `/config.json` auf dem Gerät — vorher am besten im Web-UI ein Backup exportieren.
+{.is-warning}
+
+### Erststart über den Setup-AP
+
+Ist noch kein WLAN gespeichert (oder das konfigurierte WLAN nicht erreichbar), startet der Observer nach dem Timeout automatisch einen eigenen Access Point:
+
+- **SSID:** `CarinthiaMesh-Setup`
+- **Adresse:** `http://192.168.4.1`
+
+Dort trägst du WLAN-Zugangsdaten und optional einen Namen sowie Repeater für Health-Checks ein, speicherst und startest den Observer neu. Beim ersten Aufruf hilft eine eingebaute Schritt-für-Schritt-Anleitung (jederzeit über **„? Hilfe“** aufrufbar).
+
+---
+
+## Web-UI & Konfiguration
+
+Im Betrieb ist das Web-UI direkt unter der IP-Adresse des Observers auf Port `80` erreichbar und in drei Bereiche gegliedert:
+
+1. **Status:** Uptime, NTP-Status, WLAN-RSSI, Verbindungsstatus aller konfigurierten MQTT-Broker, LoRa Noise Floor & RX-Paketzähler, Akku/USB-Status, freier Heap sowie eine Tabelle aller konfigurierten Repeater mit aufklappbaren Detailwerten und Einzel-/Gesamt-Fetch-Buttons.
+2. **Konfiguration:**
+   - **Node & Identität:** Observer-Name, IATA-Code, **PWM-Status-LED** (Modus: `Sanftes Ausblenden` / `Kurzes Blinken` / `Aus` sowie Helligkeitsregler `10–255`), Ed25519 Public Key kopieren oder Keypair neu generieren.
+   - **Display (OLED, nur Heltec V3):** Auswahl aus 11 Screensavern (inkl. `warp`-Hyperspace) + `off`, Animations-Geschwindigkeit (`0.25x` bis `1.5x`, Default `0.5x`), Idle-Timeout, Helligkeit, Auto-Rotate, 180°-Flip und eine **Live-128×64-Canvas-Vorschau**. Änderungen werden beim Speichern sofort live übernommen.
+   - **Multi-MQTT-Broker (einklappbar):** Bis zu 4 Broker gleichzeitig als übersichtliche, standardmäßig eingeklappte Accordions. Pro Broker konfigurierbar: `Transport` (`TCP` / `WebSockets`), `WebSocket-Pfad`, `Keepalive`, `TLS verwenden` (`use_tls`), `TLS-Zertifikat prüfen` (`verify_tls` gegen das eingebaute ESP-IDF Root-CA-Bundle für externe Broker wie `mqtt.carinthiamesh.com:443` oder `abydos.hu:8883`), optionaler **Broker IATA Code** (überschreibt `{IATA}` in Status- und Packets-Topics pro Broker) sowie getrennte Schalter für `Packets`, `Status` und `Health`.
+   - **CoreScope Repeater-Picker:** Lädt alle Repeater von `map.carinthiamesh.com` automatisch paginiert nach (`role=repeater`) und bietet eine Live-Suche nach **Name oder Public Key** (inkl. 250 ms Debounce). Pro Repeater lassen sich optional ein Admin-Passwort (leer = Gastmodus) und ein fester **2-Byte-Hop-Pfad** (z. B. `F5EB, 5F46`) hinterlegen.
+   - **Backup & Systemsteuerung:** Vollständiger Export (`GET /api/config/export`, automatisch benannt als `<Name>_YYYY-MM-DD_HH-MM.json`) und atomarer Import (`POST /api/config/import`) der kompletten `config.json` inkl. Ed25519-Keypair sowie Buttons zum **Neu starten** (`POST /api/reboot`) und **Ausschalten** in den Deep-Sleep (`POST /api/shutdown`).
+3. **Live-Logs:** Laufender Ringpuffer mit Filter nach `SYS`, `RX`, `HEALTH` und `MQTT` sowie Pause-Funktion.
+
+---
+
+## OLED-Display & Bedienung (Heltec V3)
+
+Das 128×64-OLED läuft mit **800 kHz I²C** (auf **30 FPS** limitierter Screensaver für niedrige CPU-Last), weichen **`200 ms / 50 ms / 200 ms` Fade-Übergängen** zwischen den Seiten und zeigt im Header jeder Status-Seite die aktuelle **UTC-Zeit (`HH:MM:SS`)**.
+
+### Status-Seiten
+
+| Seite | Inhalt |
+|---|---|
+| **`1/6 SYSTEM`** | IP-Adresse, MQTT-Status & RX-Pakete, Noise Floor, Uptime, Akku / USB-Power |
+| **`2/6 HEALTH`** | Online-/Gesamtzahl aktiver Repeater, Zeitpunkt des letzten Checks, aktueller Poll |
+| **`3/6 REPEATER`** | Zuletzt abgefragter Repeater (Name, Online/Offline, Akku mV/%, RSSI & SNR) |
+| **`4/6 LORA`** | Frequenz & Bandbreite (`869.618 MHz BW62.5`), `SF8 CR4/8 22dBm`, Noise-Floor-Balken, RX-Zähler |
+| **`5/6 HARDWARE`** | CPU-Auslastung (%), RAM-Belegung (%), Akku (%) jeweils mit Fortschrittsbalken, SoC-Temperatur (`°C`) & freier Heap |
+| **`6/6 OBSERVER`** | Node-Name & `[IATA]`, gekürzte Public-Key-ID, WLAN-RSSI, Firmware-Version |
+
+### Bedienung über den `PRG`-Taster
+
+- **Kurz drücken:** Nächste Status-Seite (bzw. Screensaver aufwecken, ohne direkt weiterzublättern).
+- **Lang drücken (≥ 800 ms):** On-Device-Menü öffnen bzw. ausgewählten Menüpunkt ausführen:
+  - `Fetch All Now` (sofortigen Health-Check aller aktiven Repeater starten)
+  - `Saver` (11 Animationen inkl. `warp` + `off` durchschalten)
+  - `AutoRot` (automatischer Seitenwechsel alle 10 s ein/aus)
+  - `Flip 180` (Display um 180° drehen)
+  - `Bright` (4 echte Hardware-Stufen: `Min`, `Low`, `Med`, `High` über 3-Zonen-SSD1306-Kurve mit `VCOMH`, `Pre-Charge` und `Contrast`)
+  - `Reboot` (ESP32 neu starten)
+  - `Shutdown` (Deep-Sleep: blendet OLED aus, schaltet `VEXT` & SSD1306 ab, legt SX1262 schlafen und trennt WiFi/MQTT; Aufwecken jederzeit per **`PRG`**-Taste oder **`RST`**)
+  - `Exit`
+
+---
+
+## MQTT-Topics
+
+Die Platzhalter `{IATA}` und `{PUBLIC_KEY}` werden automatisch durch die konfigurierten Werte ersetzt:
+
+| Zweck | Default-Topic | Retain | Intervall / Auslöser |
+|---|---|---|---|
+| **Observer-Heartbeat** | `meshcore/{IATA}/{PUBLIC_KEY}/status` | `true` | Bei MQTT-Connect & alle 5 Min (inkl. Firmware, Radio, Noise Floor, Akku) |
+| **Passiver LoRa-RX** | `meshcore/{IATA}/{PUBLIC_KEY}/packets` | `false` | Sofort bei jedem empfangenen LoRa-Paket (Raw-Hex, RSSI, SNR) |
+| **Repeater-Health** | `carinthiamesh/health/<repeater_pubkey>` | `true` | Stündlich & manuell (inkl. `observer_id`, `observer_name`, `status`, `telemetry`, `owner_info`) |
+
+---
+
+## USB-Serial-Konfiguration (115200 Baud)
+
+Für Web-Flasher, Diagnose oder automatisiertes Provisioning versteht der Observer über USB-Serial (115200 Baud, zeilenbasiert) folgende Befehle:
+
+| Befehl | Funktion |
+|---|---|
+| `CM_CFG_GET` | Gibt die aktuelle `config.json` eingerahmt von `<<<CM_CFG_START>>>` und `<<<CM_CFG_END>>>` aus |
+| `CM_CFG_SET <json>` | Merged eine komplette oder partielle JSON-Konfiguration, validiert und speichert atomar nach `/config.json` |
+| `CM_REBOOT` | Startet den ESP32 sauber neu |
+| `CM_SHUTDOWN` | Fährt den Observer sauber in den Deep-Sleep herunter (OLED, `VEXT`, SX1262, WiFi & MQTT aus; Wake per `PRG` / `RST`) |
+| `CM_STATS` | Gibt Live-Systemmetriken (CPU-Last, SoC-Temperatur, freier Heap, AP-Modus, aktiver Screensaver) als JSON aus |
+| `CM_FETCH` | Löst sofort einen manuellen Health-Check aller aktiven Repeater aus |

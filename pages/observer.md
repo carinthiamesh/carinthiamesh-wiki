@@ -3,6 +3,9 @@
 > Ein Observer ist ein Node, der mithört und jedes gehörte Paket an den Analyzer meldet. Er leitet nichts weiter – das machen nur Repeater – und an den Analyzer gehen ausschließlich echte Empfangsereignisse.
 {.is-info}
 
+> **Alternative ohne Raspberry Pi / Docker:** Mit der eigenständigen Firmware **[CarinthiaMesh Observer](/carinthiamesh-observer)** läuft ein Heltec V3 oder Seeed XIAO ESP32-S3 direkt per WLAN/MQTT als Observer — inklusive aktiver Repeater-Health-Checks, Web-UI und OLED-Dashboard.
+{.is-success}
+
 Die Rolle beschreibt den **Stack**, nicht das Gerät: Der Node läuft mit Companion-Firmware und könnte senden. Zum Observer macht ihn die Bridge daneben. Wer denselben Node auch als Sende-Endpunkt nutzen will, findet den Weg unter [meshinfra](/meshinfra) – der Observer-Aufbau bleibt dabei unverändert.
 
 Aus den Meldungen vieler Observer entsteht die Netzkarte: Wer hat welches Paket mit welchem SNR gehört, über wie viele Hops, aus welcher Richtung. Ein einzelner Observer sieht einen Ausschnitt, zehn sehen das Netz. Deshalb lohnt es sich, einen beizusteuern – besonders aus Gegenden, aus denen bisher niemand meldet.
