@@ -3,7 +3,7 @@
 > **Eigenständige ESP32-S3 Observer-Firmware für CarinthiaMesh — ohne Raspberry Pi und ohne Docker-Bridge.** Ein einzelnes LoRa-Board meldet alle gehörten Pakete direkt per WLAN/MQTT an CoreScope und prüft zusätzlich deine Repeater aktiv per MeshCore.
 {.is-success}
 
-> **Quellcode & fertige Releases:** [github.com/carinthiamesh/observer-firmware](https://github.com/carinthiamesh/observer-firmware) · Aktuelle Version: **`v1.0.2`** · *(Alternative Docker-Bridge: [observer-docker-bridge](https://github.com/carinthiamesh/observer-docker-bridge))*
+> **Quellcode & fertige Releases:** [github.com/carinthiamesh/observer-firmware](https://github.com/carinthiamesh/observer-firmware) · Aktuelle Version: **`v1.1.0`** · *(Alternative Docker-Bridge: [observer-docker-bridge](https://github.com/carinthiamesh/observer-docker-bridge))*
 {.is-info}
 
 Während der klassische [Observer-Aufbau](/observer) aus einem Companion-Node und einer separaten Bridge (z. B. auf einem Raspberry Pi) besteht, vereint der **CarinthiaMesh Observer** alles direkt auf dem ESP32-S3: passiven LoRa-Empfang, paralleles MQTT(S)/WSS-Publishing, ein Web-UI zur Konfiguration, aktive Repeater-Health-Checks sowie ein eigenes OLED-Dashboard am Heltec V3.
@@ -69,6 +69,16 @@ Ist noch kein WLAN gespeichert (oder das konfigurierte WLAN nicht erreichbar), s
 - **Adresse:** `http://192.168.4.1`
 
 Dort trägst du WLAN-Zugangsdaten und optional einen Namen sowie Repeater für Health-Checks ein, speicherst und startest den Observer neu. Beim ersten Aufruf hilft eine eingebaute Schritt-für-Schritt-Anleitung (jederzeit über **„? Hilfe“** aufrufbar).
+
+---
+
+## Updates per WLAN (OTA)
+
+Ab **v1.1.0** lassen sich Updates ohne USB-Kabel direkt in der Web-UI einspielen (*Konfiguration → Firmware-Update*): online aus dem neuesten Release oder per Datei-Upload. Die Konfiguration bleibt erhalten, und startet ein Update nicht sauber, kehrt der Observer automatisch zur vorherigen Version zurück.
+
+- **Anleitung mit Bildern:** [Observer per WLAN aktualisieren](/carinthiamesh-observer/ota)
+- **Teststand:** OTA ist bisher nur auf dem **Heltec V4** getestet; Heltec V3, Wireless Stick Lite V3 und XIAO ESP32-S3 sind vorbereitet, aber ungetestet. **LilyGO T3-S3** hat kein OTA.
+- **Umstieg von v1.0.x:** einmalig per [Web-Flasher](https://map.carinthiamesh.com/flasher) (vorher Config exportieren, danach wieder einspielen).
 
 ---
 

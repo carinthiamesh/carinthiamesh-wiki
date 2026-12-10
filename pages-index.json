@@ -41,6 +41,19 @@
     "file": "pages/carinthiamesh-observer.md"
   },
   {
+    "id": 42,
+    "path": "carinthiamesh-observer/ota",
+    "title": "Observer per WLAN aktualisieren",
+    "description": "Firmware-Updates für den CarinthiaMesh Observer ohne USB-Kabel: Online-Update oder Datei-Upload in der Web-UI, OTA-Passwort, Probebetrieb und automatischer Rollback – Schritt für Schritt mit Bildern für PC und Handy.",
+    "tags": [
+      "observer",
+      "firmware",
+      "ota",
+      "anleitung"
+    ],
+    "file": "pages/carinthiamesh-observer__ota.md"
+  },
+  {
     "id": 2,
     "path": "companions",
     "title": "Companions",

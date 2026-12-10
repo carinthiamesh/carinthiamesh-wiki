@@ -80,6 +80,8 @@ Alles, was an einem Mast, Dach oder Gipfel hängt:
 + [Was die Empfangskarte zeigt](/coredrive-auswertung) – wo das Netz gemessen wurde, wo es dünn ist, wohin man fahren sollte
 + [Mitlesen in Discord](/kanaele#mitlesen-in-discord) – vier Kanäle live im Discord-Server, ohne Gerät
 + [Observer einrichten](/observer) – mithören und ans Netz melden, plus [wer gerade mitschreibt](/observer#wer-gerade-mitschreibt)
++ [CarinthiaMesh Observer](/carinthiamesh-observer) – eigenständige ESP32-S3 Observer-Firmware ohne Raspberry Pi, inkl. aktiver Repeater-Health-Checks & OLED-Dashboard
++ [Observer per WLAN aktualisieren](/carinthiamesh-observer/ota) – Firmware-Updates ohne USB-Kabel, Schritt für Schritt mit Bildern (ab v1.1.0)
 + [Netzwache](/netzwache) – meldet Ausfälle und berichtet wöchentlich über das Netz
 + [meshinfra](/meshinfra) – aus der eigenen IT ins Funknetz senden
 + [mc1migrator](/mc1migrator) – Nachrichtenverlauf von MeshCore nach MeshCore One mitnehmen
